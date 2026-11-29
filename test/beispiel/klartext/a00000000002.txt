@@ -1,0 +1,4 @@
+Notizbuch: Wirtschaft | Abschnitt: Markt | Titel: Preisbildung
+
+Test am 12.3. über Preisbildung
+Tabelle mit zwei Spalten: Begriff | Bedeutung, Höchstpreis | Preis darf nicht darüber liegen, Mindestpreis | Preis darf nicht darunter liegen

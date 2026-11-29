@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File skripte\\voraussetzungen.ps1 *)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File skripte\\abrufen.ps1 *)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File skripte\\umwandeln.ps1 *)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File skripte\\index.ps1 *)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File skripte/voraussetzungen.ps1 *)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File skripte/abrufen.ps1 *)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File skripte/umwandeln.ps1 *)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File skripte/index.ps1 *)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File skripte/voraussetzungen.ps1 *)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File skripte/abrufen.ps1 *)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File skripte/umwandeln.ps1 *)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File skripte/index.ps1 *)"
+    ]
+  }
+}

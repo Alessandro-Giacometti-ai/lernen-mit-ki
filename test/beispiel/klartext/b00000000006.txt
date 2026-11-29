@@ -1,0 +1,4 @@
+Notizbuch: Sprache | Abschnitt: Deutsch | Titel: Notizen
+
+Zweite Seite mit demselben Titel wie im anderen Notizbuch.
+Klausur am 14. April über die Erörterung

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+
+# Nicht in den öffentlichen Export (git archive): Entwicklungsunterlagen mit Namen und Pfaden
+docs/ export-ignore
+.claude/rules/ export-ignore
+.claude/autoharness/ export-ignore

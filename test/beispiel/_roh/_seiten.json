@@ -1,0 +1,74 @@
+[
+  {
+    "kurz": "a00000000001",
+    "titel": "Angebot und Nachfrage",
+    "notizbuch": "Wirtschaft",
+    "abschnitt": "Markt",
+    "stand": "2030-10-28T09:00:00.000Z",
+    "erstellt": "2030-09-01T08:00:00.000Z",
+    "status": "geholt"
+  },
+  {
+    "kurz": "a00000000002",
+    "titel": "Preisbildung",
+    "notizbuch": "Wirtschaft",
+    "abschnitt": "Markt",
+    "stand": "2030-10-20T10:00:00.000Z",
+    "erstellt": "2030-09-01T08:00:00.000Z",
+    "status": "geholt"
+  },
+  {
+    "kurz": "a00000000003",
+    "titel": "Notizen",
+    "notizbuch": "Wirtschaft",
+    "abschnitt": "Recht",
+    "stand": "2030-10-25T11:00:00.000Z",
+    "erstellt": "2030-09-01T08:00:00.000Z",
+    "status": "geholt"
+  },
+  {
+    "kurz": "a00000000004",
+    "titel": "Kaufvertrag",
+    "notizbuch": "Wirtschaft",
+    "abschnitt": "Recht",
+    "stand": "2030-10-30T12:00:00.000Z",
+    "erstellt": "2030-09-01T08:00:00.000Z",
+    "status": "geholt"
+  },
+  {
+    "kurz": "b00000000005",
+    "titel": "Übungen für die Erörterung",
+    "notizbuch": "Sprache",
+    "abschnitt": "Deutsch",
+    "stand": "2030-10-15T13:00:00.000Z",
+    "erstellt": "2030-09-01T08:00:00.000Z",
+    "status": "geholt"
+  },
+  {
+    "kurz": "b00000000006",
+    "titel": "Notizen",
+    "notizbuch": "Sprache",
+    "abschnitt": "Deutsch",
+    "stand": "2030-10-10T14:00:00.000Z",
+    "erstellt": "2030-09-01T08:00:00.000Z",
+    "status": "geholt"
+  },
+  {
+    "kurz": "b00000000007",
+    "titel": "Ohne Titel",
+    "notizbuch": "Sprache",
+    "abschnitt": "Englisch",
+    "stand": "2030-10-05T15:00:00.000Z",
+    "erstellt": "2030-09-01T08:00:00.000Z",
+    "status": "geholt"
+  },
+  {
+    "kurz": "b00000000008",
+    "titel": "Vocabulary ",
+    "notizbuch": "Sprache",
+    "abschnitt": "Englisch",
+    "stand": "2029-01-10T16:00:00.000Z",
+    "erstellt": "2030-09-01T08:00:00.000Z",
+    "status": "geholt"
+  }
+]

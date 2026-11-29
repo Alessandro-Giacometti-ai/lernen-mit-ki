@@ -11,7 +11,13 @@ $ziel = Join-Path $Lernordner 'notizen'
 $bilderOrdner = Join-Path $ziel '_bilder'
 $liste = Join-Path $roh '_seiten.json'
 
-if (-not (Test-Path $liste)) {
+# In einen fremden, gefüllten Ordner schreiben die Skripte nicht: Sie würden dort Dateien ersetzen.
+$eigene = '_roh', 'notizen', 'netz', 'lernstand', 'eigenes', 'index.md', 'fundstellen.md', 'fachliste.json', 'lernplan.md', 'diagnose.txt'
+if ((Test-Path -LiteralPath $Lernordner) -and @(Get-ChildItem -LiteralPath $Lernordner -Force | Where-Object { $eigene -notcontains $_.Name } | Select-Object -First 1).Count -gt 0) {
+    Write-Output 'In diesem Ordner liegen schon andere Dateien. Bitte einen neuen, leeren Ordner als Lernordner wählen.'
+    exit 15
+}
+if (-not (Test-Path -LiteralPath $liste)) {
     Write-Output 'Es gibt noch keine geholten Seiten. Zuerst abrufen.ps1 laufen lassen.'
     exit 20
 }
@@ -184,7 +190,10 @@ function Html-Md([string]$html, $seite, [string]$htmOrdner) {
                 $zeile = '[Bild nicht übernommen]'
                 if ($src -and $src -notmatch '^[a-z]+:') {
                     $quelle = Join-Path $htmOrdner ($src -replace '/', '\')
-                    if (Test-Path -LiteralPath $quelle) {
+                    # Ein Bild muss im Exportordner liegen. Ein Pfad, der hinausführt, wird nicht kopiert.
+                    $quelle = [IO.Path]::GetFullPath($quelle)
+                    $innen = $quelle.StartsWith(([IO.Path]::GetFullPath($htmOrdner).TrimEnd('\') + '\'), [StringComparison]::OrdinalIgnoreCase)
+                    if ($innen -and (Test-Path -LiteralPath $quelle -PathType Leaf)) {
                         if (-not $st.Bilder.ContainsKey($src)) {
                             $st.Bild++
                             $name = '{0}-{1}{2}' -f $seite.kurz, $st.Bild, ([IO.Path]::GetExtension($quelle).ToLower())
@@ -230,9 +239,11 @@ $seiten = @($gelesen)
 $neu = 0; $gleich = 0; $fehler = @()
 foreach ($seite in $seiten) {
     if ($seite.status -ne 'geholt') { continue }
+    # Die Kennung wird Teil von Dateinamen: nur zwölf Hex-Zeichen gelten, alles andere wird übergangen
+    if ([string]$seite.kurz -notmatch '^[0-9a-f]{12}$') { continue }
     $datei = Join-Path $ziel ($seite.kurz + '.md')
     $stand = Zeit-Text $seite.stand
-    if (Test-Path $datei) {
+    if (Test-Path -LiteralPath $datei) {
         $alt = Get-Content -LiteralPath $datei -TotalCount 6 -Encoding UTF8 | Where-Object { $_ -like 'stand: *' } | Select-Object -First 1
         if ($alt -eq ('stand: ' + $stand)) { $gleich++; continue }
     }

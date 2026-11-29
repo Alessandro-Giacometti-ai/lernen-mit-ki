@@ -16,6 +16,14 @@ $utf8 = New-Object Text.UTF8Encoding($false)
 $roh = Join-Path $Lernordner '_roh'
 $listenDatei = Join-Path $roh '_seiten.json'
 
+# Ein Lernordner ist neu und leer, oder er enthält nur, was dieses Lernsystem anlegt.
+# In einen fremden, gefüllten Ordner schreiben die Skripte nicht: Sie würden dort Dateien wie index.md ersetzen.
+$eigene = '_roh', 'notizen', 'netz', 'lernstand', 'eigenes', 'index.md', 'fundstellen.md', 'fachliste.json', 'lernplan.md', 'diagnose.txt'
+if ((Test-Path -LiteralPath $Lernordner) -and @(Get-ChildItem -LiteralPath $Lernordner -Force | Where-Object { $eigene -notcontains $_.Name } | Select-Object -First 1).Count -gt 0) {
+    Write-Output 'In diesem Ordner liegen schon andere Dateien. Bitte einen neuen, leeren Ordner als Lernordner wählen.'
+    exit 15
+}
+
 # ---- OneNote fragen
 # Das Skript startet OneNote nie selbst. Läuft es nicht, soll der Nutzer es öffnen.
 if (-not (Get-Process -Name ONENOTE -ErrorAction SilentlyContinue)) {
@@ -54,9 +62,12 @@ if ($Notizbuch) {
 $bekannt = @{}        # kurz -> Eintrag
 $kurzVonStruktur = @{} # ID aus der Struktur -> kurz, spart den Link-Aufruf, solange OneNote die ID behält
 $reihenfolge = New-Object Collections.ArrayList
-if (Test-Path $listenDatei) {
+if (Test-Path -LiteralPath $listenDatei) {
     $gelesen = Get-Content -LiteralPath $listenDatei -Raw -Encoding UTF8 | ConvertFrom-Json
     foreach ($e in @($gelesen)) {
+        # Die Kennung wird Teil von Dateinamen. Steht in der Liste etwas anderes als zwölf Hex-Zeichen,
+        # hat jemand die Datei verändert: Der Eintrag zählt nicht.
+        if ([string]$e.kurz -notmatch '^[0-9a-f]{12}$') { continue }
         $bekannt[$e.kurz] = $e
         [void]$reihenfolge.Add($e.kurz)
         if ($e.struktur) { $kurzVonStruktur[$e.struktur] = $e.kurz }
@@ -123,7 +134,7 @@ foreach ($nb in $gewaehlt) {
             } else {
                 if ([string]$e.stand -ne $stand) { if ($e.status -eq 'geholt') { $nGeaendert++ }; $holen = $true }
                 elseif ($e.status -ne 'geholt') { $holen = $true }
-                elseif (-not (Test-Path (Join-Path $roh ($kurz + '.htm')))) { $holen = $true }
+                elseif (-not (Test-Path -LiteralPath (Join-Path $roh ($kurz + '.htm')))) { $holen = $true }
                 $e.titel = $titel; $e.notizbuch = [string]$nb.name; $e.abschnitt = $abschnitt
                 if ($e.PSObject.Properties['struktur']) { $e.struktur = [string]$p.ID } else { $e | Add-Member -NotePropertyName struktur -NotePropertyValue ([string]$p.ID) }
             }
@@ -143,6 +154,16 @@ if ($NurZeigen) {
 New-Item -ItemType Directory -Force -Path $roh | Out-Null
 $rohVoll = (Resolve-Path -LiteralPath $roh).Path   # OneNote braucht einen vollen Pfad
 $neuOrdner = Join-Path $rohVoll '_neu'
+# Entfernt eine eigene Exportdatei oder einen eigenen Exportordner. Eine Verknüpfung auf einen anderen
+# Ordner wird nie verfolgt: Sonst würde dessen Inhalt gelöscht.
+function Entfernen([string]$pfad) {
+    $ding = Get-Item -LiteralPath $pfad -Force
+    if ($ding.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw ('Verknüpfung statt Ordner, nicht angefasst: ' + $pfad) }
+    if ($ding.PSIsContainer) {
+        foreach ($k in Get-ChildItem -LiteralPath $pfad -Force -Recurse) { if ($k.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw ('Verknüpfung im Exportordner, nicht angefasst: ' + $k.FullName) } }
+    }
+    Remove-Item -Recurse -Force -LiteralPath $pfad
+}
 New-Item -ItemType Directory -Force -Path (Join-Path $Lernordner 'notizen') | Out-Null
 $geholt = 0; $fehlerLauf = 0; $abbruch = $false; $gruende = @{}
 $nr = 0
@@ -159,10 +180,10 @@ foreach ($h in $sortiert) {
         try {
             # OneNote überschreibt beim Export nichts. Darum zuerst in einen Zwischenordner,
             # dann die alte Fassung genau dieser Seite ersetzen.
-            if (Test-Path -LiteralPath $neuOrdner) { Remove-Item -Recurse -Force -LiteralPath $neuOrdner }
+            if (Test-Path -LiteralPath $neuOrdner) { Entfernen $neuOrdner }
             New-Item -ItemType Directory -Force -Path $neuOrdner | Out-Null
             $on.Publish($h.Id, (Join-Path $neuOrdner ($e.kurz + '.htm')), 7, '')   # 7 = HTML, Bilder in einem Ordner daneben
-            Get-ChildItem -LiteralPath $rohVoll | Where-Object { $_.Name -like ($e.kurz + '*') } | Remove-Item -Recurse -Force
+            Get-ChildItem -LiteralPath $rohVoll -Force | Where-Object { $_.Name -eq ($e.kurz + '.htm') -or ($_.PSIsContainer -and $_.Name.StartsWith($e.kurz) -and $_.Name -ne '_neu') } | ForEach-Object { Entfernen $_.FullName }
             Get-ChildItem -LiteralPath $neuOrdner | Move-Item -Destination $rohVoll
             $ok = $true
         } catch {

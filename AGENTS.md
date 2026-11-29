@@ -65,6 +65,7 @@ aus. Gib ihn dem Nutzer weiter und halte an.
 | 12 | kein Notizbuch geöffnet |
 | 13 | Lernordner nicht beschreibbar |
 | 14 | PowerShell zu alt |
+| 15 | im gewählten Ordner liegen schon fremde Dateien: einen neuen, leeren Ordner wählen |
 | 16 | Notizbuch mit diesem Namen gibt es nicht |
 | 17 | OneNote hat mitten im Abruf aufgehört zu antworten, der Stand ist gesichert. Nicht wiederholen, siehe unten |
 | 20 | es gibt noch nichts zum Umwandeln oder zum Indexieren |

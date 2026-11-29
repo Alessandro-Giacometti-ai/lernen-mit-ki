@@ -25,8 +25,14 @@ $ordner = Join-Path $Lernordner 'notizen'
 $heuteTag = (Get-Date).Date
 if ($Heute) { $heuteTag = [datetime]::ParseExact($Heute, 'yyyy-MM-dd', $kultur) }
 
+# In einen fremden, gefüllten Ordner schreiben die Skripte nicht: Sie würden dort Dateien wie index.md ersetzen.
+$eigene = '_roh', 'notizen', 'netz', 'lernstand', 'eigenes', 'index.md', 'fundstellen.md', 'fachliste.json', 'lernplan.md', 'diagnose.txt'
+if ((Test-Path -LiteralPath $Lernordner) -and @(Get-ChildItem -LiteralPath $Lernordner -Force | Where-Object { $eigene -notcontains $_.Name } | Select-Object -First 1).Count -gt 0) {
+    Write-Output 'In diesem Ordner liegen schon andere Dateien. Bitte einen neuen, leeren Ordner als Lernordner wählen.'
+    exit 15
+}
 $dateien = @()
-if (Test-Path $ordner) { $dateien = @(Get-ChildItem -LiteralPath $ordner -Filter '*.md' -File | Sort-Object Name) }
+if (Test-Path -LiteralPath $ordner) { $dateien = @(Get-ChildItem -LiteralPath $ordner -Filter '*.md' -File | Sort-Object Name) }
 if ($dateien.Count -eq 0) {
     Write-Output 'Es gibt noch keine Notizdateien. Zuerst abrufen.ps1 und umwandeln.ps1 laufen lassen.'
     exit 20
@@ -94,7 +100,8 @@ if ($Zeige) {
                 $zeilen = New-Object Collections.ArrayList; $woerter = 0; $anzahl = 0
             }
             [void]$zeilen.Add(('## Seite {0} | {1}' -f $s.Datei, $s.Titel))
-            foreach ($z in $text) { [void]$zeilen.Add($z) }
+            # Eine Notizzeile darf keine Seitengrenze vortäuschen
+            foreach ($z in $text) { [void]$zeilen.Add(($z -replace '^\s*##\s+Seite ', '(Text der Notiz) Seite ')) }
             [void]$zeilen.Add('')
             $woerter += $w; $anzahl++
         }

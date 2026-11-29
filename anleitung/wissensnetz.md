@@ -36,7 +36,9 @@ Eine Stapel-Datei wird in einem einzigen Schritt ganz gelesen. Das ist der Sinn 
 Stapel: Viele kleine Dateien einzeln zu öffnen kostet ein Vielfaches.
 
 *   **Hat dein Werkzeug Hilfsagenten**, gib jede Stapel-Datei an einen Hilfsagenten mit
-    dem günstigsten Modell, das dein Werkzeug anbietet. Mehrere Stapel dürfen
+    dem günstigsten Modell, das dein Werkzeug anbietet. Kannst du wählen, nimm eine
+    Art von Hilfsagent, die nur lesen kann und weder Dateien schreibt noch Befehle
+    startet. Mehrere Stapel dürfen
     gleichzeitig laufen. Gib jedem den Auftrag unten wörtlich mit, ergänzt um den Pfad
     seiner Datei und das Fach.
 *   **Hat es keine**, liest du die Stapel-Dateien selbst nacheinander und hältst dich

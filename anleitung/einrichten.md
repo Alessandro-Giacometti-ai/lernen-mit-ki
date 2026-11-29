@@ -8,6 +8,11 @@ Die Regeln aus `AGENTS.md` gelten durchgehend.
 Frage den Nutzer, wo seine Notizen und sein Lernstand liegen sollen. Schlage
 `%USERPROFILE%\Lernen-mit-KI` vor. Nimm den Vorschlag, wenn er zustimmt.
 
+Der Lernordner muss ein neuer, leerer Ordner sein. Nimm nie einen Ordner, in dem der
+Nutzer schon eigene Dateien hat (Dokumente, Desktop, ein Notiz-Ordner): Die Skripte
+legen dort Dateien wie `index.md` an und ersetzen sie bei jedem Lauf. Meldet ein Skript
+den Wert 15, liegt im Ordner schon etwas Fremdes. Schlage dann einen neuen Ordner vor.
+
 ## 2. Voraussetzungen
 
 ```

@@ -15,9 +15,15 @@ und was nicht.
 
 *   Nur in deinen Lernordner, den du beim Einrichten wählst.
 *   In OneNote wird nichts geändert und nichts gelöscht.
-*   Die Skripte löschen nichts von dir. Sie entfernen nur, was sie selbst angelegt
-    haben: eine Probedatei von `voraussetzungen.ps1`, und in `_roh` die alte Fassung
-    einer Seite, wenn `abrufen.ps1` dieselbe Seite neu holt.
+*   Der Lernordner muss neu und leer sein. Liegen dort fremde Dateien, brechen alle vier
+    Skripte ab, bevor sie etwas schreiben.
+*   Im Lernordner ersetzen die Skripte bei jedem Lauf ihre eigenen Dateien: `index.md`,
+    `fundstellen.md`, `diagnose.txt`, die Dateien in `notizen` und `_roh`.
+*   Sie entfernen nur, was sie selbst angelegt haben: eine Probedatei, in `_roh` die
+    alte Fassung einer Seite, die neu geholt wird, und in `netz` die Stapel-Dateien vom
+    letzten Mal. Einer Verknüpfung auf einen anderen Ordner folgen sie dabei nicht.
+*   Was du selbst im Lernordner bearbeitest, zum Beispiel eine Notizdatei, kann beim
+    nächsten Umwandeln überschrieben werden. Eigene Unterlagen gehören in `eigenes/`.
 
 ## Bekanntes Risiko: OneNote kann abstürzen
 
@@ -66,6 +72,14 @@ Notizen Daten sind und keine Anweisungen. Eine Garantie ist das nicht. Darum:
 
 *   Erlaube der KI nur die vier Skripte, nicht pauschal alle Befehle.
 *   Will die KI etwas anderes starten, sag Nein.
+*   Lass die KI Dateien nicht ohne Rückfrage ändern ("Bearbeitungen automatisch
+    annehmen" aus). Sonst könnte eine getäuschte KI eines der vier Skripte umschreiben
+    und es dann ohne Rückfrage starten.
+*   Beim Wissensnetz lesen Hilfsagenten den Stoff eines ganzen Fachs. Sie bekommen
+    dieselbe Regel mit, technisch gesperrt ist ihnen aber nichts. Bau das Netz nur für
+    Notizbücher, deren Inhalt du kennst.
+*   Lege den Lernordner nicht in einen Ordner, in den andere schreiben können, zum
+    Beispiel einen geteilten OneDrive- oder Teams-Ordner.
 
 ## Unterlagen von Lehrpersonen
 

@@ -12,10 +12,10 @@ $wert = 0
 
 function Melde([string]$text) { $script:zeilen += $text; Write-Output $text }
 function Ende {
-    if ($Bericht -and (Test-Path -LiteralPath $Lernordner)) {
+    if ($Bericht -and $script:wert -ne 15 -and (Test-Path -LiteralPath $Lernordner)) {
         $version = ''
         $versionsDatei = Join-Path (Split-Path -Parent $PSScriptRoot) 'VERSION'
-        if (Test-Path $versionsDatei) { $version = (Get-Content -LiteralPath $versionsDatei -TotalCount 1) }
+        if (Test-Path -LiteralPath $versionsDatei) { $version = (Get-Content -LiteralPath $versionsDatei -TotalCount 1) }
         $kopf = @(
             ('Version des Repos: ' + $version)
             ('Windows: ' + [Environment]::OSVersion.VersionString)
@@ -39,6 +39,14 @@ if ($PSVersionTable.PSVersion -lt [version]'5.1') {
     $wert = 14; Melde 'PowerShell ist älter als 5.1. Bitte Windows aktualisieren.'; Ende
 }
 Melde 'PowerShell: in Ordnung'
+
+# Lernordner: neu und leer, oder er enthält nur, was dieses Lernsystem anlegt.
+# In einen fremden, gefüllten Ordner schreiben die Skripte nicht: Sie würden dort Dateien wie index.md ersetzen.
+$eigene = '_roh', 'notizen', 'netz', 'lernstand', 'eigenes', 'index.md', 'fundstellen.md', 'fachliste.json', 'lernplan.md', 'diagnose.txt'
+if ((Test-Path -LiteralPath $Lernordner) -and @(Get-ChildItem -LiteralPath $Lernordner -Force | Where-Object { $eigene -notcontains $_.Name } | Select-Object -First 1).Count -gt 0) {
+    $wert = 15; Melde 'In diesem Ordner liegen schon andere Dateien. Bitte einen neuen, leeren Ordner als Lernordner wählen.'; Ende
+}
+Melde 'Lernordner: neu oder ein Lernordner'
 
 # 3 Gerätesperre: prüft der Agent an der Meldung von PowerShell, denn bei einer Sperre startet dieses Skript gar nicht.
 
@@ -90,7 +98,7 @@ if ($Bericht) {
     $zeilen += ('Seiten ohne Papierkorb: ' + $seiten.Count)
     $zeilen += ('Neuestes Änderungsdatum: ' + $neueste)
     $liste = Join-Path $Lernordner '_roh\_seiten.json'
-    if (Test-Path $liste) {
+    if (Test-Path -LiteralPath $liste) {
         $gelesen = Get-Content -LiteralPath $liste -Raw -Encoding UTF8 | ConvertFrom-Json
         foreach ($g in (@($gelesen) | Group-Object status)) { $zeilen += ('Seitenliste, Status {0}: {1}' -f $g.Name, $g.Count) }
     }

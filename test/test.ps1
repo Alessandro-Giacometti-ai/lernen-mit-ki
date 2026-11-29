@@ -3,9 +3,24 @@
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 $weg = Join-Path ([IO.Path]::GetTempPath()) ('lernen-mit-ki-test-' + [Guid]::NewGuid().ToString('N'))
-Copy-Item -Recurse -LiteralPath (Join-Path $PSScriptRoot 'beispiel') -Destination $weg
+New-Item -ItemType Directory -Path $weg | Out-Null
+Copy-Item -Recurse -LiteralPath (Join-Path $PSScriptRoot 'beispiel\_roh') -Destination (Join-Path $weg '_roh')
 $shell = (Get-Process -Id $PID).Path
 $rot = 0
+
+# Manipulationen, die die Skripte aushalten müssen. Sie stehen nur in der Wegwerf-Kopie.
+$ohneBom = New-Object Text.UTF8Encoding($false)
+$temp = Split-Path -Parent $weg
+$geheim = 'lmk-geheim-' + [Guid]::NewGuid().ToString('N') + '.txt'
+[IO.File]::WriteAllText((Join-Path $temp $geheim), 'geheim', $ohneBom)
+$listePfad = Join-Path $weg '_roh\_seiten.json'
+$boese = ',{"kurz":"..\\..\\lmk-ausbruch","titel":"x","notizbuch":"x","abschnitt":"x","stand":"2030-01-01T00:00:00.000Z","erstellt":"2030-01-01T00:00:00.000Z","status":"geholt"},{"kurz":"*","titel":"x","notizbuch":"x","abschnitt":"x","stand":"2030-01-01T00:00:00.000Z","erstellt":"2030-01-01T00:00:00.000Z","status":"geholt"}]'
+$text = [IO.File]::ReadAllText($listePfad, [Text.Encoding]::UTF8).TrimEnd()
+[IO.File]::WriteAllText($listePfad, ($text.Substring(0, $text.Length - 1).TrimEnd() + $boese + "`n"), $ohneBom)
+$drei = Join-Path $weg '_roh\a00000000003.htm'
+[IO.File]::WriteAllText($drei, ([IO.File]::ReadAllText($drei, [Text.Encoding]::UTF8) -replace '</body>', ('<p><img src="../../' + $geheim + '"></p></body>')), $ohneBom)
+$zwei = Join-Path $weg '_roh\a00000000002.htm'
+[IO.File]::WriteAllText($zwei, ([IO.File]::ReadAllText($zwei, [Text.Encoding]::UTF8) -replace '</body>', '<p>## Seite a00000000009.md | Falsch</p></body>'), $ohneBom)
 
 function Lauf([string]$skript, [string[]]$mehr) {
     $argumente = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $repo ('skripte\' + $skript)), '-Lernordner', $weg) + $mehr
@@ -83,6 +98,24 @@ $stapel = ''
 if (Test-Path (Join-Path $weg 'netz\_stapel-01.md')) { $stapel = Lies 'netz\_stapel-01.md' }
 Pruefe '-Stapel legt die zwei Seiten in eine Datei, mit Dateiname als Zwischentitel' ($st.Wert -eq 0 -and $st.Text -match '_stapel-01\.md \| 2 Seiten' -and $stapel.Contains('## Seite a00000000001.md | Angebot und Nachfrage') -and $stapel.Contains('## Seite a00000000002.md | Preisbildung'))
 Pruefe '-Stapel lässt Bildzeilen weg und behält den Text im Bild' (-not $stapel.Contains('![Bild') -and $stapel.Contains('> Text im Bild: Angebotskurve'))
+
+Pruefe '-Stapel: eine Notizzeile kann keine Seitengrenze vortäuschen' (-not ($stapel -match '(?m)^\s*## Seite a00000000009') -and $stapel.Contains('(Text der Notiz) Seite a00000000009.md'))
+
+# Sicherheit: manipulierte Dateien im Lernordner
+Pruefe 'Kennung mit Pfadteilen aus der Seitenliste wird übergangen' (-not (Test-Path -LiteralPath (Join-Path $temp 'lmk-ausbruch.md')) -and (Lies 'notizen\_fehler.txt').Trim() -eq '')
+Pruefe 'Bild ausserhalb des Exportordners wird nicht kopiert' ((Lies 'notizen\a00000000003.md').Contains('[Bild nicht übernommen]') -and @(Get-ChildItem -LiteralPath (Join-Path $weg 'notizen\_bilder') -Filter '*.txt').Count -eq 0)
+$fremd = Join-Path $temp ('lmk-fremd-' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $fremd | Out-Null
+[IO.File]::WriteAllText((Join-Path $fremd 'index.md'), 'meins', $ohneBom)
+[IO.File]::WriteAllText((Join-Path $fremd 'meine-notiz.txt'), 'meins', $ohneBom)
+$werte = foreach ($s in 'voraussetzungen.ps1', 'abrufen.ps1', 'umwandeln.ps1', 'index.ps1') {
+    $null = & $shell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo ('skripte\' + $s)) -Lernordner $fremd
+    $LASTEXITCODE
+}
+Pruefe 'fremder, gefüllter Ordner: alle vier Skripte enden mit 15 und ändern nichts' ((@($werte | Where-Object { $_ -ne 15 }).Count -eq 0) -and [IO.File]::ReadAllText((Join-Path $fremd 'index.md')) -eq 'meins' -and @(Get-ChildItem -LiteralPath $fremd -Force).Count -eq 2)
+# Beide stammen von diesem Testlauf und liegen im Temp-Ordner des Systems.
+Remove-Item -Recurse -Force -LiteralPath $fremd
+Remove-Item -Force -LiteralPath (Join-Path $temp $geheim)
 
 $vorher = Summen
 $u2 = Lauf 'umwandeln.ps1' @()

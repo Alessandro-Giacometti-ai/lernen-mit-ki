@@ -36,7 +36,7 @@ Zeige dem Nutzer die Liste der Notizbücher mit Seitenzahl. Sag dazu:
 *   Geholt wird nur gelesen, in OneNote ändert sich nichts.
 *   Pro 150 Seiten dauert es etwa eine Minute.
 *   Bilder kommen mit. Im Test brauchten 1700 Seiten rund ein Gigabyte.
-*   Während des Holens blinkt bei jeder Seite kurz ein Fenster von OneNote. Das ist normal.
+*   Während des Holens kann kurz ein Fenster von OneNote aufblitzen. Das ist normal.
 
 Frage, ob alle Notizbücher geholt werden sollen oder nur bestimmte. Nennt er
 bestimmte, hängst du bei jedem Abruf `-Notizbuch "Name1,Name2"` an. Nimm die Namen
@@ -66,7 +66,9 @@ Lies `index.md`. Schlage aus den Namen der Notizbücher und Abschnitte eine List
 Fächer vor, zum Beispiel "Wirtschaft: Notizbuch Wirtschaft, Abschnitte Markt und Recht".
 Was kein Fach ist (Organisation, Vorlagen), lässt du weg und sagst es. Verraten die
 Namen kein Fach (zum Beispiel nur eine Klassenbezeichnung), rate nicht: Zeig die Namen
-und frag, welches Fach wo liegt. Lass den Nutzer
+und frag, welches Fach wo liegt. Kommt derselbe Abschnittsname mehrfach vor (in
+Klassennotizbüchern oft einmal im eigenen Bereich des Nutzers und einmal in der
+Bibliothek der Lehrperson), frag, welcher gemeint ist. Lass den Nutzer
 bestätigen oder korrigieren. Schreibe dann `fachliste.json`. Die Namen der Abschnitte
 übernimmst du genau wie in `index.md`, auch wenn sie einen Schrägstrich enthalten
 (zum Beispiel `Semester 5/Markt`).
@@ -95,6 +97,8 @@ Für jede bestätigte Prüfung:
     powershell -NoProfile -ExecutionPolicy Bypass -File skripte/index.ps1 -Lernordner "<Lernordner>" -Zeige "<Notizbuch> / <Abschnitt>"
     ```
     Den Namen kopierst du aus `index.md`, vom Anfang der Zeile bis vor den Doppelpunkt.
+    Jede Zeile der Ausgabe endet mit der Wortzahl der Seite. Eine Seite mit weniger als
+    20 Wörtern hat keinen Stoff: Ordne sie keinem Thema zu.
 2.  Schlage aus den Seitentiteln Themen vor, höchstens zwölf. Ein Thema fasst eine oder
     mehrere Seiten zusammen. Lies dafür keine Seiteninhalte, die Titel reichen.
 3.  Sagen die Titel nichts aus ("Ohne Titel", "Seite 3") oder passen sie nicht zur

@@ -90,6 +90,8 @@ Pruefe 'index.md hat vier Zeilen, eine pro Abschnitt' (@((Lies 'index.md').Trim(
 
 $z = Lauf 'index.ps1' @('-Zeige', 'Wirtschaft/Markt')
 Pruefe '-Zeige listet die zwei Seiten des Abschnitts' ($z.Wert -eq 0 -and @($z.Text -split "`n").Count -eq 2)
+Pruefe '-Zeige nennt die Wortzahl jeder Seite' (@($z.Text -split "`n" | Where-Object { $_ -match '\| \d+ Wörter$' }).Count -eq 2)
+Pruefe 'index nennt Datum und Wochentag' ($i.Text -match ('Heute: 2030-11-01, ' + ('Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag')[[int]([datetime]'2030-11-01').DayOfWeek]))
 $z2 = Lauf 'index.ps1' @('-Zeige', 'Gibt/Esnicht')
 Pruefe '-Zeige mit unbekanntem Abschnitt endet mit 21' ($z2.Wert -eq 21)
 

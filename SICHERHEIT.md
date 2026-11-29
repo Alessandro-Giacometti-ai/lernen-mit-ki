@@ -15,6 +15,10 @@ und was nicht.
 
 *   Nur in deinen Lernordner, den du beim Einrichten wählst.
 *   In OneNote wird nichts geändert und nichts gelöscht.
+*   Während des Holens blendet `abrufen.ps1` das Fortschrittsfenster von OneNote aus,
+    damit es nicht bei jeder Seite aufblitzt. Dafür enthält das Skript ein paar Zeilen
+    C#, die Windows nach genau diesem Fenster von OneNote fragen und es verstecken.
+    Andere Fenster fasst es nicht an.
 *   Der Lernordner muss neu und leer sein. Liegen dort fremde Dateien, brechen alle vier
     Skripte ab, bevor sie etwas schreiben.
 *   Im Lernordner ersetzen die Skripte bei jedem Lauf ihre eigenen Dateien: `index.md`,

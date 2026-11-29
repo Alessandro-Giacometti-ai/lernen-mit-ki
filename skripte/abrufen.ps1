@@ -165,6 +165,51 @@ function Entfernen([string]$pfad) {
     Remove-Item -Recurse -Force -LiteralPath $pfad
 }
 New-Item -ItemType Directory -Force -Path (Join-Path $Lernordner 'notizen') | Out-Null
+# OneNote zeigt bei jedem Export kurz sein Fortschrittsfenster. Über die Schnittstelle lässt sich das
+# nicht abschalten. Darum blendet ein kleiner Helfer genau dieses Fenster von OneNote aus, solange
+# das Paket läuft. Er fasst kein anderes Fenster an. Geht das Einrichten des Helfers nicht
+# (zum Beispiel auf einem eingeschränkten Gerät), läuft der Abruf ohne ihn, dann blinkt das Fenster.
+$fensterHelfer = $false
+try {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Text;
+using System.Threading;
+using System.Runtime.InteropServices;
+public static class LmkFortschritt {
+    delegate bool Rueckruf(IntPtr h, IntPtr l);
+    [DllImport("user32.dll")] static extern bool EnumWindows(Rueckruf r, IntPtr l);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+    [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int wie);
+    static volatile bool laeuft;
+    static uint ziel;
+    static Rueckruf rueckruf = Pruefen;
+    public static int Versteckt;
+    static bool Pruefen(IntPtr h, IntPtr l) {
+        uint pid;
+        GetWindowThreadProcessId(h, out pid);
+        if (pid == ziel && IsWindowVisible(h)) {
+            StringBuilder klasse = new StringBuilder(128);
+            GetClassName(h, klasse, 128);
+            if (klasse.ToString().EndsWith("CProgressDialogWindow")) { ShowWindow(h, 0); Versteckt++; }
+        }
+        return true;
+    }
+    public static void Start(uint pid) {
+        ziel = pid; laeuft = true;
+        Thread t = new Thread(delegate() { while (laeuft) { EnumWindows(rueckruf, IntPtr.Zero); Thread.Sleep(5); } });
+        t.IsBackground = true;
+        t.Start();
+    }
+    public static void Stopp() { laeuft = false; }
+}
+'@
+    [LmkFortschritt]::Start([uint32](Get-Process -Name ONENOTE | Select-Object -First 1).Id)
+    $fensterHelfer = $true
+} catch { }
+
 $geholt = 0; $fehlerLauf = 0; $abbruch = $false; $gruende = @{}
 $nr = 0
 # Seiten, die früher fehlschlugen, werden nicht von selbst wiederholt. Am 29.11.2026 brachte
@@ -202,6 +247,8 @@ foreach ($h in $sortiert) {
         if ($fehlerLauf -ge 5) { $abbruch = $true }
     }
 }
+
+if ($fensterHelfer) { [LmkFortschritt]::Stopp() }
 
 # ---- Stand schreiben
 $liste = @($reihenfolge | ForEach-Object { $bekannt[$_] })

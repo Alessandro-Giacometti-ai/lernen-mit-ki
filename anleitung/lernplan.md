@@ -9,15 +9,30 @@ bis zur letzten Prüfung.
 2.  Frage, eine Frage aufs Mal:
     *   "Wie viele Minuten kannst du an einem normalen Tag lernen?"
     *   "An welchen Wochentagen oder Daten kannst du nicht?"
-3.  Baue den Plan nach diesen Regeln:
+3.  Hol das heutige Datum mit Wochentag. Rechne es nicht aus und starte keinen anderen
+    Befehl dafür:
+
+    ```
+    powershell -NoProfile -ExecutionPolicy Bypass -File skripte/index.ps1 -Lernordner "<Lernordner>"
+    ```
+
+    Die zweitletzte Zeile lautet zum Beispiel `Heute: 2026-11-29, Sonntag`.
+4.  Baue den Plan nach diesen Regeln:
+    *   Der Plan beginnt morgen.
     *   Die Prüfung mit dem nächsten Datum kommt zuerst.
+    *   Fülle jeden Tag, bis die Minuten des Nutzers erreicht sind. Mehrere Themen am
+        selben Tag sind erlaubt.
+    *   Ein Thema ohne Seiten oder ohne Stoff kommt nicht in den Plan. Nenne dem Nutzer
+        diese Themen.
     *   Themen mit Stand `offen` vor `wackelt`. Themen mit `sitzt` bekommen nur eine
         kurze Wiederholung in den drei Tagen vor der Prüfung.
     *   Pro Thema rechnest du 20 Minuten für `offen`, 10 für `wackelt`, 5 für `sitzt`.
-    *   Der Tag vor einer Prüfung gehört nur dieser Prüfung.
+    *   Der Tag vor einer Prüfung gehört nur dieser Prüfung: eine Zeile "Wiederholung"
+        mit allen Themen, die noch nicht `sitzt` sind.
+    *   Sind alle Themen verteilt und bleiben Tage übrig, bleiben sie leer.
     *   Reicht die Zeit nicht für alle Themen, sag das offen und frag, was wegfallen soll.
         Kürze nicht still.
-4.  Schreibe `lernplan.md` im Lernordner:
+5.  Schreibe `lernplan.md` im Lernordner:
 
     ```
     # Lernplan bis 2026-12-16
@@ -29,7 +44,7 @@ bis zur letzten Prüfung.
     | 2026-11-30 | Wirtschaft | Angebot und Nachfrage | 20 |
     ```
 
-5.  Zeige dem Nutzer die nächsten sieben Tage und frag, ob es so passt.
+6.  Zeige dem Nutzer die nächsten sieben Tage und frag, ob es so passt.
 
 ## Nachführen
 

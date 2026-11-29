@@ -109,7 +109,9 @@ if ($Zeige) {
         exit 0
     }
     foreach ($s in ($treffer | Sort-Object Titel, Datei)) {
-        Write-Output ('{0} | {1} | Stand {2}' -f $s.Datei, $s.Titel, $s.Stand.ToString('yyyy-MM-dd'))
+        # Die Wortzahl zeigt, ob eine Seite überhaupt Stoff hat, ohne dass jemand sie öffnen muss
+        $w = @((@($s.Inhalt | Where-Object { $_ -notmatch '^!\[Bild \d+\]\(' -and $_ -notmatch '^# ' }) -join ' ') -split '\s+' | Where-Object { $_ }).Count
+        Write-Output ('{0} | {1} | Stand {2} | {3} Wörter' -f $s.Datei, $s.Titel, $s.Stand.ToString('yyyy-MM-dd'), $w)
     }
     exit 0
 }
@@ -199,5 +201,8 @@ if ($eintraege.Count -gt $maxEintraege) {
 if ($alt -gt 0) { $aus += ('(ältere Zeilen ohne künftiges Datum, nicht aufgeführt: {0})' -f $alt) }
 [IO.File]::WriteAllText((Join-Path $Lernordner 'fundstellen.md'), (($aus -join "`n") + "`n"), $utf8)
 
+# Datum und Wochentag, damit die KI für Lernplan und Lernstand keinen eigenen Befehl braucht
+$wochentage = 'Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'
+Write-Output ('Heute: {0}, {1}' -f $heuteTag.ToString('yyyy-MM-dd'), $wochentage[[int]$heuteTag.DayOfWeek])
 Write-Output ('Abschnitte {0}, Seiten {1}, Fundstellen {2}' -f $gruppen.Count, $seiten.Count, $eintraege.Count)
 exit 0

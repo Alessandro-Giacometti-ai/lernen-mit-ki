@@ -116,8 +116,14 @@ eigenes/         Stoff, den der Nutzer selbst hineinlegt
 
 ## Format der Lernstand-Datei
 
-Dateiname `lernstand/<fach>-<nn>.md`, Fach klein geschrieben und ohne Umlaute, `nn` ab 01.
-Der Name ändert sich nie, auch wenn der Termin sich verschiebt.
+Dateiname `lernstand/<fach>-<nn>.md`, Fach klein geschrieben, `nn` ab 01. Umlaute
+schreibst du im Dateinamen aus (ä wird ae, ö wird oe, ü wird ue), Leerzeichen werden
+Bindestriche: `franzoesisch-01.md`. Der Name ändert sich nie, auch wenn der Termin sich
+verschiebt. Die erste Zeile lautet `# <Fach>: <kurzer Name der Prüfung>`.
+
+Das heutige Datum brauchst du für die Spalte "Zuletzt". Du nimmst es aus der
+zweitletzten Zeile, die `index.ps1` ausgibt (`Heute: 2026-11-29, Sonntag`). Du rechnest
+es nicht aus und startest dafür keinen anderen Befehl.
 
 ```
 # Wirtschaft: Markt und Preisbildung

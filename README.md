@@ -37,6 +37,8 @@ Kein Windows oder kein Abo? Dann lies unten "Ohne Windows oder ohne Abo".
 5.  Schreibe: **richte das ein**
 6.  Beantworte die Fragen der KI. Sie fragt, wo deine Notizen liegen sollen, welche
     Notizbücher sie holen soll, welche Fächer du hast und welche Prüfungen anstehen.
+    Nimm für die Notizen einen neuen, leeren Ordner. Stehen in deinen Notizen keine
+    Prüfungstermine, nennst du sie der KI selbst.
 
 Danach schreibst du zum Lernen einfach: **frag mich ab**
 
@@ -65,8 +67,8 @@ in deinen Lernordner und schicken nichts ins Internet. Mehr dazu in
 
 *   **Platz:** Bilder aus deinen Notizen kommen mit. Im Test brauchten 1700 Seiten
     rund ein Gigabyte. Bei dir kann es mehr oder weniger sein.
-*   **Ein kleines Fenster blinkt:** Während des Holens zeigt OneNote bei jeder Seite
-    kurz sein Fortschrittsfenster. Das ist normal und hört auf, wenn das Paket fertig ist.
+*   **Fortschrittsfenster:** OneNote zeigt bei jeder Seite kurz ein Fortschrittsfenster.
+    Das Skript blendet es aus. Blitzt es trotzdem einmal auf, ist das normal.
 *   **Zeit:** Für 150 Seiten braucht das Holen etwa eine Minute. Gemessen auf einem
     einzelnen PC, bei dir kann es anders sein.
 *   **Bilder, Folien und Handschrift** kommen als Bild mit. Den Text, den OneNote darin

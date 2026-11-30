@@ -31,6 +31,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File skripte/voraussetzungen.ps1 
 
 Bei Wert 0 schreibst du `mein-lernordner.txt` im Ordner des Repos, in der Form aus
 `AGENTS.md`, mit `Notizbücher: alle`. So findet auch das nächste Gespräch den Ordner.
+Gibt es die Datei schon, lässt du die Zeile `Notizbücher:` unverändert.
 Weiter mit Schritt 3. Bei 11 gib den Satz des Skripts weiter: Die Skripte
 starten OneNote nicht selbst, der Nutzer öffnet es. Prüfe danach einmal erneut. Bei 10,
 bei 11 auch nach dem zweiten Versuch, oder wenn PowerShell das Skript sperrt: weiter mit

@@ -20,7 +20,9 @@ den Nutzer mit Du an.
 1.  **Prüfung wählen.** Nennt der Nutzer eine, nimm sie. Sonst: Hat `lernplan.md` Zeilen
     für heute, nimm die erste, deren Thema heute noch nicht geübt wurde ("Zuletzt" ist
     nicht heute). Sie gibt Prüfung und Thema vor, weiter mit Schritt 3. Ist es eine
-    Zeile "Wiederholung", mach eine Probeprüfung mit genau diesen Themen. Sonst nimm aus
+    Zeile `Wiederholung: ...`, mach eine Probeprüfung mit genau diesen Themen. Eine
+    solche Zeile ist erledigt, sobald heute eine Probeprüfung dazu lief: Danach nimmst
+    du die nächste Zeile oder gehst nach `_alle.md`. Sonst nimm aus
     `lernstand/_alle.md` die Prüfung mit dem nächsten Datum, das heute oder später
     liegt.
     Steht in `_alle.md` eine Prüfung mit einem Datum vor heute, frag einmal: "Ist die
@@ -37,7 +39,8 @@ den Nutzer mit Du an.
     Stehen dort mehr als acht Seiten, lies nichts davon. Teil das Thema zuerst in der
     Lernstand-Datei in Teile mit höchstens acht Seiten auf (`<Thema>, Teil 1`, `Teil
     2`), mit demselben Stand und Datum, und nimm den ersten Teil.
-    Steht in der Spalte nichts, oder handeln die Seiten nicht vom Thema, frag nicht
+    Steht in der Spalte nichts und gibt es `netz/<fach>.md`, such zuerst dort (siehe
+    "Mit Wissensnetz"). Ergibt das nichts, oder handeln die Seiten nicht vom Thema, frag nicht
     über etwas anderes ab. Sag es dem Nutzer und frag, wo der Stoff steht: in einem
     anderen Abschnitt, oder als Datei, die er in `eigenes/` legt. Nennt er einen
     Abschnitt, zeig ihm mit `index.ps1 -Zeige "<Notizbuch> / <Abschnitt>"` die
@@ -100,7 +103,10 @@ als drei Fragen beantwortet, änderst du nichts. Sonst:
 *   Keine Antwort war beim ersten Mal falsch: Der Stand bleibt, du trägst nur das
     heutige Datum in "Zuletzt" ein.
 *   Eine oder zwei waren falsch: `wackelt`.
-*   Drei oder mehr waren falsch: `offen`. Sag in einer Zeile, wo es nächstes Mal
+*   Drei oder mehr waren falsch: `offen`.
+
+In allen drei Fällen trägst du das heutige Datum in "Zuletzt" ein und schreibst
+`_alle.md` neu. Sag in einer Zeile, wo es nächstes Mal
 weitergeht.
 
 ## Probeprüfung

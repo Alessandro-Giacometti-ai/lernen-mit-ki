@@ -65,8 +65,8 @@ wo dein Lernordner liegt. Schreib ihr dann: **mein Lernordner ist C:\Users\...\L
 | **bau das Wissensnetz** | eine Übersicht der Begriffe eines Fachs und wie sie zusammenhängen |
 
 Du kannst jederzeit **stopp** schreiben. Hast du schon drei Fragen beantwortet und
-war etwas falsch, merkt sich die KI, dass das Thema noch wackelt. Sonst bleibt dein
-Stand, wie er war.
+war etwas falsch, merkt sich die KI, dass das Thema noch wackelt oder offen ist. Sonst
+bleibt dein Stand, wie er war.
 
 ## So sieht eine Runde aus
 

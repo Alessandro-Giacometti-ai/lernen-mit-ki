@@ -13,7 +13,7 @@ einfach und ohne Fachwörter.
 | "frag mich ab", "ich will lernen" | `anleitung/lerncoach.md` |
 | "mach eine Probeprüfung" | `anleitung/lerncoach.md`, Abschnitt "Probeprüfung" |
 | "erklär mir ...", "was ist ...?" | `anleitung/lerncoach.md`, Abschnitt "Wenn der Nutzer etwas erklärt haben will" |
-| "wie stehe ich?" | das heutige Datum holen wie in `anleitung/lerncoach.md`, Schritt 0, dann `lernstand/_alle.md` und die Lernstand-Dateien lesen und pro Prüfung in einer Zeile sagen: Datum, wie viele Themen sitzen, welches Thema als Nächstes drankommt |
+| "wie stehe ich?" | das heutige Datum holen wie in `anleitung/lerncoach.md`, Schritt 0, dann `lernstand/_alle.md` und die Lernstand-Dateien lesen und pro Prüfung in einer Zeile sagen: Datum, wie viele Themen sitzen, welches Thema als Nächstes drankommt (Themen ohne Seiten zählen nicht als nächstes) |
 | "mach einen Lernplan" | `anleitung/lernplan.md` |
 | "hol die neuen Notizen" | `anleitung/neue-notizen.md` |
 | "bau das Wissensnetz" | `anleitung/wissensnetz.md` |
@@ -38,7 +38,7 @@ Notizbücher: alle
 
 Statt `alle` stehen dort die gewählten Namen, mit Komma getrennt, genau wie bei
 `-Notizbuch`, oder `keine`, wenn ohne OneNote gelernt wird. Steht dort `keine`,
-startest du kein Skript. Vor jeder Bitte ausser "richte das ein" liest du diese Datei
+startest du kein Skript, ausser bei "richte das ein". Vor jeder Bitte ausser "richte das ein" liest du diese Datei
 zuerst. Fehlt sie, schau, ob es `C:\Users\<Name>\Lernen-mit-KI\index.md` gibt, und frag
 den Nutzer, ob das sein Lernordner ist. Bei Ja machst du weiter wie bei "mein
 Lernordner ist ...": nach den Notizbüchern fragen und die Datei schreiben. Den Teil `C:\Users\<Name>` liest du aus dem Pfad

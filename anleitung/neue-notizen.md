@@ -1,6 +1,9 @@
 # Neue Notizen holen
 
-Für die Zeit nach dem Einrichten, zum Beispiel nach einer Schulwoche.
+Für die Zeit nach dem Einrichten, zum Beispiel nach einer Schulwoche. Steht in
+`mein-lernordner.txt` `Notizbücher: keine`, startest du nichts: Bitte den Nutzer,
+OneNote zu öffnen und "richte das ein" zu schreiben, oder neuen Stoff in `eigenes/` zu
+legen.
 
 1.  Hole, was neu oder geändert ist. Steht in `mein-lernordner.txt` bei `Notizbücher:`
     nicht `alle`, hängst du `-Notizbuch "<diese Namen>"` an.

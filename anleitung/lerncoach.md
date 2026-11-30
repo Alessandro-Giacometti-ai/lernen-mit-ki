@@ -21,8 +21,10 @@ den Nutzer mit Du an.
     für heute, nimm die erste, deren Thema heute noch nicht geübt wurde ("Zuletzt" ist
     nicht heute). Sie gibt Prüfung und Thema vor, weiter mit Schritt 3. Ist es eine
     Zeile `Wiederholung: ...`, mach eine Probeprüfung mit genau diesen Themen. Eine
-    solche Zeile ist erledigt, sobald heute eine Probeprüfung dazu lief: Danach nimmst
-    du die nächste Zeile oder gehst nach `_alle.md`. Sonst nimm aus
+    solche Zeile ist erledigt, wenn eines ihrer Themen in "Zuletzt" das heutige Datum
+    trägt. Ist "Zuletzt" bei allen ihren Themen leer, frag einmal: "Hast du die
+    Wiederholung heute schon gemacht?" Ist sie erledigt, nimm die nächste Zeile oder
+    geh nach `_alle.md`. Sonst nimm aus
     `lernstand/_alle.md` die Prüfung mit dem nächsten Datum, das heute oder später
     liegt.
     Steht in `_alle.md` eine Prüfung mit einem Datum vor heute, frag einmal: "Ist die
@@ -102,8 +104,11 @@ als drei Fragen beantwortet, änderst du nichts. Sonst:
 
 *   Keine Antwort war beim ersten Mal falsch: Der Stand bleibt, du trägst nur das
     heutige Datum in "Zuletzt" ein.
-*   Eine oder zwei waren falsch: `wackelt`.
+*   Eine oder zwei waren falsch: `wackelt`, ausser es stand schon auf `offen`, dann
+    bleibt `offen`.
 *   Drei oder mehr waren falsch: `offen`.
+
+Ein Abbruch macht einen Stand also nie besser.
 
 In allen drei Fällen trägst du das heutige Datum in "Zuletzt" ein und schreibst
 `_alle.md` neu. Sag in einer Zeile, wo es nächstes Mal

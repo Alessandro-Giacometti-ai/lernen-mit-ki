@@ -94,8 +94,8 @@ Die KI startet auf deinem PC genau vier Skripte aus dem Ordner `skripte`. In Cla
 Code sind diese vier schon erlaubt, dort fragt sie dafür nicht. In Codex fragt sie beim
 ersten Mal: Erlaube diese vier.
 
-Beim Einrichten fragt dich das Werkzeug, bevor die KI Dateien schreibt: die
-Fachliste, deine Prüfungen und die Datei `mein-lernordner.txt` hier im Repo. Darin
+Beim Einrichten fragt dich das Werkzeug, bevor die KI Dateien schreibt, zum Beispiel
+die Fachliste und die Datei `mein-lernordner.txt` hier im Repo. Darin
 merkt sie sich, wo dein Lernordner liegt. Das ist in Ordnung, erlaube es.
 
 Liegt dein Lernordner am vorgeschlagenen Ort (`Lernen-mit-KI` in deinem

@@ -82,7 +82,9 @@ Stapel: Viele kleine Dateien einzeln zu öffnen kostet ein Vielfaches.
 
 ## 4. Zusammenführen
 
-Aus allen Antworten schreibst du `netz/<fach>.md`, Fach klein und ohne Umlaute:
+Aus allen Antworten schreibst du `netz/<fach>.md`. Den Namen bildest du wie bei den
+Lernstand-Dateien in `AGENTS.md`, nur ohne `-<nn>`: klein, ä wird ae, ö wird oe, ü wird
+ue, Leerzeichen werden Bindestriche, zum Beispiel `netz/franzoesisch.md`:
 
 ```
 # Netz: Deutsch

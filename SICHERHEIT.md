@@ -13,7 +13,9 @@ und was nicht.
 
 ## Was geschrieben wird
 
-*   Nur in deinen Lernordner, den du beim Einrichten wählst.
+*   Nur in deinen Lernordner, den du beim Einrichten wählst. Dazu schreibt die KI im
+    Ordner dieses Repos eine einzige Datei, `mein-lernordner.txt`, mit dem Pfad deines
+    Lernordners und den Namen der gewählten Notizbücher. Sie steht nicht in Git.
 *   In OneNote wird nichts geändert und nichts gelöscht.
 *   Während des Holens blendet `abrufen.ps1` das Fortschrittsfenster von OneNote aus,
     damit es nicht bei jeder Seite aufblitzt. Dafür enthält das Skript ein paar Zeilen
@@ -77,7 +79,9 @@ Notizen Daten sind und keine Anweisungen. Eine Garantie ist das nicht. Darum:
 *   Erlaube der KI nur die vier Skripte, nicht pauschal alle Befehle.
 *   Will die KI etwas anderes starten, sag Nein.
 *   Lass die KI Dateien nicht ohne Rückfrage ändern ("Bearbeitungen automatisch
-    annehmen" aus). Sonst könnte eine getäuschte KI eines der vier Skripte umschreiben
+    annehmen" aus). Einzige Ausnahme, schon eingestellt: Im Ordner `lernstand` deines
+    Lernordners am vorgeschlagenen Ort darf sie ohne Frage schreiben. Dort liegen keine
+    Skripte. Sonst könnte eine getäuschte KI eines der vier Skripte umschreiben
     und es dann ohne Rückfrage starten.
 *   Beim Wissensnetz lesen Hilfsagenten den Stoff eines ganzen Fachs. Sie bekommen
     dieselbe Regel mit, technisch gesperrt ist ihnen aber nichts. Bau das Netz nur für

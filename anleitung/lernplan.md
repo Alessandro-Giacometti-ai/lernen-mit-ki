@@ -9,8 +9,8 @@ bis zur letzten Prüfung.
 2.  Frage, eine Frage aufs Mal:
     *   "Wie viele Minuten kannst du an einem normalen Tag lernen?"
     *   "An welchen Wochentagen oder Daten kannst du nicht?"
-3.  Hol das heutige Datum mit Wochentag. Rechne es nicht aus und starte keinen anderen
-    Befehl dafür:
+3.  Hol das heutige Datum mit Wochentag, wie in `anleitung/lerncoach.md`, Schritt 0.
+    Rechne es nicht aus und starte keinen anderen Befehl dafür. Mit OneNote ist das:
 
     ```
     powershell -NoProfile -ExecutionPolicy Bypass -File skripte/index.ps1 -Lernordner "<Lernordner>"
@@ -27,8 +27,13 @@ bis zur letzten Prüfung.
     *   Themen mit Stand `offen` vor `wackelt`. Themen mit `sitzt` bekommen nur eine
         kurze Wiederholung in den drei Tagen vor der Prüfung.
     *   Pro Thema rechnest du 20 Minuten für `offen`, 10 für `wackelt`, 5 für `sitzt`.
-    *   Der Tag vor einer Prüfung gehört nur dieser Prüfung: eine Zeile "Wiederholung"
-        mit allen Themen, die noch nicht `sitzt` sind.
+    *   Ein Thema mit `offen` kommt zweimal in den Plan: zuerst mit 20 Minuten, zwei
+        bis vier Tage später noch einmal mit 10 Minuten. Erst das zweite Mal zeigt, ob
+        es hängen geblieben ist. Reicht die Zeit dafür nicht, gilt die Regel unten.
+    *   Der Tag vor einer Prüfung gehört nur dieser Prüfung: eine Zeile, in der in der
+        Spalte "Thema" `Wiederholung: A, B, C` steht, mit allen Themen, die noch nicht
+        `sitzt` sind. Fallen zwei solche Regeln auf denselben Tag, geht die frühere
+        Prüfung vor.
     *   Sind alle Themen verteilt und bleiben Tage übrig, bleiben sie leer.
     *   Reicht die Zeit nicht für alle Themen, sag das offen und frag, was wegfallen soll.
         Kürze nicht still.

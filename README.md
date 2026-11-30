@@ -34,21 +34,81 @@ Kein Windows oder kein Abo? Dann lies unten "Ohne Windows oder ohne Abo".
     **Download ZIP**. Entpacke die Datei, zum Beispiel in deinen Ordner Dokumente.
 3.  Öffne OneNote und schau, dass deine Notizbücher offen sind.
 4.  Öffne die Claude-App, wähle den Bereich **Code** und dort den entpackten Ordner.
+    Nimm den Ordner, in dem `README.md` und der Ordner `skripte` direkt liegen. Windows
+    legt beim Entpacken oft einen Ordner im Ordner an (`lernen-mit-ki-main` darin
+    nochmals `lernen-mit-ki-main`): dann den inneren nehmen.
 5.  Schreibe: **richte das ein**
 6.  Beantworte die Fragen der KI. Sie fragt, wo deine Notizen liegen sollen, welche
     Notizbücher sie holen soll, welche Fächer du hast und welche Prüfungen anstehen.
     Nimm für die Notizen einen neuen, leeren Ordner. Stehen in deinen Notizen keine
     Prüfungstermine, nennst du sie der KI selbst.
 
-Danach schreibst du zum Lernen einfach: **frag mich ab**
+Fertig ist es, wenn die KI dir sagt, wie viele Seiten, Fächer und Prüfungen sie
+gefunden hat, und dir die erste Runde anbietet.
+
+Danach öffnest du zum Lernen in der App wieder diesen Ordner und schreibst einfach:
+**frag mich ab**
+
+Lädst du das Repo später neu herunter oder wechselst du den PC, weiss die KI nicht mehr,
+wo dein Lernordner liegt. Schreib ihr dann: **mein Lernordner ist C:\Users\...\Lernen-mit-KI**
+
+## Was du sagen kannst
+
+| Du schreibst | Was passiert |
+|---|---|
+| **frag mich ab** | eine Runde zum nächsten Thema, das noch nicht sitzt |
+| **wie stehe ich?** | pro Prüfung: wie viele Themen sitzen und was als Nächstes kommt |
+| **mach eine Probeprüfung** | zehn gemischte Fragen aus allen Themen einer Prüfung, ohne Hilfe |
+| **erklär mir ...** | eine Erklärung aus deinen Notizen, danach eine Frage dazu |
+| **mach einen Lernplan** | ein Plan bis zur Prüfung, nach deiner Zeit pro Tag |
+| **hol die neuen Notizen** | holt, was du seit dem letzten Mal in OneNote geschrieben hast |
+| **bau das Wissensnetz** | eine Übersicht der Begriffe eines Fachs und wie sie zusammenhängen |
+
+Du kannst jederzeit **stopp** schreiben. Hast du schon drei Fragen beantwortet und
+war etwas falsch, merkt sich die KI, dass das Thema noch wackelt. Sonst bleibt dein
+Stand, wie er war.
+
+## So sieht eine Runde aus
+
+> **KI:** Wirtschaft, Prüfung am 16.12. Thema: Angebot und Nachfrage. Das Thema kam
+> schon einmal dran, darum direkt los. Erste Frage: Was passiert mit der Nachfrage,
+> wenn der Preis steigt?
+>
+> **Du:** sie steigt auch
+>
+> **KI:** Nicht ganz. Kleiner Hinweis: Denk daran, was du machst, wenn dein Lieblings-
+> getränk plötzlich doppelt so viel kostet.
+>
+> **Du:** ah, ich kauf weniger. die nachfrage sinkt
+>
+> **KI:** Genau. In deinen Notizen steht: Steigt der Preis, sinkt die Nachfrage. Diese
+> Frage kommt am Ende nochmals. Nächste Frage: ...
+
+Nach fünf bis acht Fragen sagt die KI, ob das Thema **sitzt**, **wackelt** oder noch
+**offen** ist, und merkt es sich bis zum nächsten Mal. Themen, die lange nicht dran
+waren, kommen von selbst wieder.
 
 ## Was die KI dich fragen wird
 
-Die KI bittet dich um Erlaubnis, bevor sie ein Programm auf deinem PC startet. Für
-dieses Repo sind das genau vier Skripte aus dem Ordner `skripte`. Erlaube diese vier.
+Die KI startet auf deinem PC genau vier Skripte aus dem Ordner `skripte`. In Claude
+Code sind diese vier schon erlaubt, dort fragt sie dafür nicht. In Codex fragt sie beim
+ersten Mal: Erlaube diese vier.
 
-**Erlaube nicht pauschal alle Befehle.** Wenn die KI etwas anderes starten will als
-eines dieser vier Skripte, sag Nein und frag nach dem Grund.
+Beim Einrichten fragt dich das Werkzeug, bevor die KI Dateien schreibt: die
+Fachliste, deine Prüfungen und die Datei `mein-lernordner.txt` hier im Repo. Darin
+merkt sie sich, wo dein Lernordner liegt. Das ist in Ordnung, erlaube es.
+
+Liegt dein Lernordner am vorgeschlagenen Ort (`Lernen-mit-KI` in deinem
+Benutzerordner), liest sie dort und schreibt deinen Lernstand ohne Frage. So ist es in
+Claude Code eingestellt. Liegt er woanders, oder nutzt du Codex, fragt das Werkzeug
+öfter. Lesen im Lernordner und Schreiben im Ordner `lernstand` darfst du dann erlauben.
+In Codex sehen solche Anfragen wie Befehle aus (zum Beispiel `Get-Content` mit einer
+Datei aus deinem Lernordner). Lesen und Schreiben dort ist in Ordnung. Löschen,
+Verschieben oder etwas aus dem Internet holen nicht.
+
+**Erlaube nicht pauschal alle Befehle.** Wenn die KI ein anderes Programm starten will
+als eines dieser vier Skripte, oder etwas löschen oder herunterladen will, sag Nein und
+frag nach dem Grund.
 
 ## Was die vier Skripte tun
 

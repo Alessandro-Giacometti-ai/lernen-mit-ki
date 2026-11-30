@@ -2,8 +2,8 @@
 
 Für die Zeit nach dem Einrichten, zum Beispiel nach einer Schulwoche.
 
-1.  Hole, was neu oder geändert ist. Hat der Nutzer beim Einrichten nur bestimmte
-    Notizbücher gewählt, hängst du dasselbe `-Notizbuch "..."` an.
+1.  Hole, was neu oder geändert ist. Steht in `mein-lernordner.txt` bei `Notizbücher:`
+    nicht `alle`, hängst du `-Notizbuch "<diese Namen>"` an.
 
     ```
     powershell -NoProfile -ExecutionPolicy Bypass -File skripte/abrufen.ps1 -Lernordner "<Lernordner>"
@@ -27,3 +27,6 @@ Für die Zeit nach dem Einrichten, zum Beispiel nach einer Schulwoche.
 
 5.  Frag, ob neue Seiten zu bestehenden Themen gehören. Wenn ja, ergänze sie in der
     Spalte "Seiten". Die Lernstand-Dateien fasst sonst kein Skript an, der Stand bleibt.
+
+6.  Gibt es im Ordner `netz/` ein Wissensnetz für ein Fach mit neuen Seiten, sag, dass
+    es älter ist als die Notizen, und biete an, es neu zu bauen.

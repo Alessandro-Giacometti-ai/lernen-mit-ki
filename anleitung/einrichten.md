@@ -5,13 +5,23 @@ Die Regeln aus `AGENTS.md` gelten durchgehend.
 
 ## 1. Lernordner
 
+Gibt es im Ordner des Repos schon `mein-lernordner.txt`, ist schon einmal eingerichtet
+worden. Frag dann: "Du hast schon einen Lernordner (<Pfad>). Soll ich dort weitermachen?"
+Bei Ja überspringst du die Fragen, deren Antwort schon da ist (Fachliste, bestehende
+Lernstand-Dateien), und ersetzt nichts ohne Rückfrage.
+
 Frage den Nutzer, wo seine Notizen und sein Lernstand liegen sollen. Schlage
-`%USERPROFILE%\Lernen-mit-KI` vor. Nimm den Vorschlag, wenn er zustimmt.
+`C:\Users\<Name>\Lernen-mit-KI` vor, genau in dieser Schreibweise. Den Teil
+`C:\Users\<Name>` liest du aus dem Pfad des Repo-Ordners ab. Nimm den Vorschlag, wenn er
+zustimmt. Nur an diesem Ort darf die KI in Claude Code ohne Rückfrage lesen und den
+Lernstand schreiben. Will der Nutzer einen anderen Ort, sag ihm, dass das Werkzeug dann
+öfter um Erlaubnis fragt.
 
 Der Lernordner muss ein neuer, leerer Ordner sein. Nimm nie einen Ordner, in dem der
 Nutzer schon eigene Dateien hat (Dokumente, Desktop, ein Notiz-Ordner): Die Skripte
 legen dort Dateien wie `index.md` an und ersetzen sie bei jedem Lauf. Meldet ein Skript
-den Wert 15, liegt im Ordner schon etwas Fremdes. Schlage dann einen neuen Ordner vor.
+den Wert 15, liegt im Ordner schon etwas Fremdes. Schlage dann einen neuen Ordner vor,
+ausser es gibt `mein-lernordner.txt` schon: Dann gilt die Zeile zu Wert 15 in `AGENTS.md`.
 
 ## 2. Voraussetzungen
 
@@ -19,7 +29,9 @@ den Wert 15, liegt im Ordner schon etwas Fremdes. Schlage dann einen neuen Ordne
 powershell -NoProfile -ExecutionPolicy Bypass -File skripte/voraussetzungen.ps1 -Lernordner "<Lernordner>"
 ```
 
-Bei Wert 0 weiter mit Schritt 3. Bei 11 gib den Satz des Skripts weiter: Die Skripte
+Bei Wert 0 schreibst du `mein-lernordner.txt` im Ordner des Repos, in der Form aus
+`AGENTS.md`, mit `Notizbücher: alle`. So findet auch das nächste Gespräch den Ordner.
+Weiter mit Schritt 3. Bei 11 gib den Satz des Skripts weiter: Die Skripte
 starten OneNote nicht selbst, der Nutzer öffnet es. Prüfe danach einmal erneut. Bei 10,
 bei 11 auch nach dem zweiten Versuch, oder wenn PowerShell das Skript sperrt: weiter mit
 "Ohne OneNote" am Ende dieser Datei. Bei 12 bitte den Nutzer, in OneNote ein Notizbuch
@@ -40,7 +52,8 @@ Zeige dem Nutzer die Liste der Notizbücher mit Seitenzahl. Sag dazu:
 
 Frage, ob alle Notizbücher geholt werden sollen oder nur bestimmte. Nennt er
 bestimmte, hängst du bei jedem Abruf `-Notizbuch "Name1,Name2"` an. Nimm die Namen
-genau so, wie sie in der Liste vor dem Doppelpunkt stehen, mit allen Zusätzen.
+genau so, wie sie in der Liste vor dem Doppelpunkt stehen, mit allen Zusätzen. Trag
+sie auch in `mein-lernordner.txt` bei `Notizbücher:` ein.
 
 ## 4. Holen
 
@@ -99,8 +112,8 @@ Für jede bestätigte Prüfung:
     Den Namen kopierst du aus `index.md`, vom Anfang der Zeile bis vor den Doppelpunkt.
     Jede Zeile der Ausgabe endet mit der Wortzahl der Seite. Eine Seite mit weniger als
     20 Wörtern hat keinen Stoff: Ordne sie keinem Thema zu.
-2.  Schlage aus den Seitentiteln Themen vor, höchstens zwölf. Ein Thema fasst eine oder
-    mehrere Seiten zusammen. Lies dafür keine Seiteninhalte, die Titel reichen.
+2.  Schlage aus den Seitentiteln Themen vor, höchstens zwölf. Ein Thema fasst eine bis
+    acht Seiten zusammen. Wären es mehr, teil es auf (`Markt, Teil 1`, `Markt, Teil 2`). Lies dafür keine Seiteninhalte, die Titel reichen.
 3.  Sagen die Titel nichts aus ("Ohne Titel", "Seite 3") oder passen sie nicht zur
     Prüfung, rate nicht. Frag: "Welche Themen kommen an der Prüfung dran, und in
     welchem Abschnitt stehen sie?" Ordne Seiten nur zu, wenn der Titel oder der Nutzer
@@ -117,7 +130,13 @@ Schreibe zum Schluss `lernstand/_alle.md`.
 ## 9. Abschluss
 
 Sag dem Nutzer in drei Zeilen, was jetzt da ist: wie viele Seiten, welche Fächer,
-welche Prüfungen. Frage dann: "Soll ich dir aus den Terminen einen Lernplan machen?"
+welche Prüfungen. Sag ihm dann, wie es ab jetzt geht:
+
+> Zum Lernen öffnest du in der App wieder diesen Ordner und schreibst "frag mich ab".
+> Weitere Sätze: "wie stehe ich?", "mach eine Probeprüfung", "erklär mir ...",
+> "hol die neuen Notizen".
+
+ Frage dann: "Soll ich dir aus den Terminen einen Lernplan machen?"
 Bei Ja folgst du `anleitung/lernplan.md`.
 
 Frag danach: "Soll ich für das Fach der nächsten Prüfung ein Wissensnetz bauen? Ich
@@ -131,8 +150,10 @@ Biete dann die erste Abfragerunde an und folge `anleitung/lerncoach.md`.
 
 Wenn der Abruf nicht geht:
 
-1.  Lege im Lernordner den Ordner `eigenes/` an und bitte den Nutzer, seinen Stoff als
-    Textdateien oder PDF hineinzulegen, pro Fach ein Unterordner.
+1.  Bitte den Nutzer, im Lernordner einen Ordner `eigenes` anzulegen und seinen Stoff
+    als Textdateien oder PDF hineinzulegen, pro Fach ein Unterordner. Schreib
+    `mein-lernordner.txt` mit `Notizbücher: keine`. Das heutige Datum erfragst du, wie
+    in `AGENTS.md` beschrieben.
 2.  Frage nach Fächern, Prüfungen und Terminen und danach, welche Datei zu welchem
     Thema gehört.
 3.  Lege `fachliste.json` und die Lernstand-Dateien an. In "Seiten" stehen dann Pfade

@@ -51,8 +51,10 @@ den Nutzer mit Du an.
     Zeilen, die mit "Text im Bild:" beginnen, stammen aus der Texterkennung von
     OneNote. Sie können Lesefehler haben. Nimm daraus nur, was klar lesbar ist.
     Enthalten die Seiten keinen brauchbaren Text (nur ein Link oder ein Bild ohne
-    lesbaren Text), nimm das nächste Thema und sag am Schluss der Runde,
-    welche Themen ohne Stoff sind. Ist der Stoff dünn, stell weniger Fragen, statt
+    lesbaren Text), sag das dem Nutzer und frag, ob du diese Seiten beim Thema
+    austragen sollst. Bei Ja leerst du die Spalte "Seiten" entsprechend. So kommt das
+    Thema nicht mehr in den Lernplan, bis es Stoff hat. Nimm dann das nächste Thema,
+    oder bei einer Planzeile die nächste Zeile. Ist der Stoff dünn, stell weniger Fragen, statt
     welche zu erfinden.
 4.  **Einstieg.** Sag in einer Zeile, um welche Prüfung und welches Thema es geht.
     *   Ist "Zuletzt" leer (das Thema kam noch nie dran): Frag zuerst "Was weisst du
@@ -94,8 +96,10 @@ den Nutzer mit Du an.
     Trage Stand und das heutige Datum in "Zuletzt" ein und schreibe
     `lernstand/_alle.md` neu.
 8.  **Rückmeldung.** Sag in zwei Zeilen, was sitzt und was noch nicht, und wie die
-    ganze Prüfung steht (zum Beispiel "4 von 9 Themen sitzen"). Frag, ob eine weitere
-    Runde gewünscht ist.
+    ganze Prüfung steht (zum Beispiel "4 von 9 Themen sitzen"). Gibt es `lernplan.md`
+    und ist ein Thema in dieser Runde neu auf `sitzt` oder zurück auf `offen` gegangen,
+    frag, ob du den Plan anpassen sollst. Bei Ja folgst du `anleitung/lernplan.md`.
+    Frag dann, ob eine weitere Runde gewünscht ist.
 
 ## Wenn der Nutzer mittendrin aufhört
 
@@ -125,8 +129,8 @@ Auf "mach eine Probeprüfung" oder kurz vor einer Prüfung, wenn der Nutzer es w
 2.  Stelle zehn Fragen gemischt aus allen Themen, eine aufs Mal, ohne Zusammenfassung
     vorher. Sag nach jeder Antwort nur "richtig", "halb" oder "falsch" und die richtige
     Antwort in einem Satz. Hinweise gibt es hier keine, wie in der echten Prüfung.
-3.  Am Schluss: wie viele richtig, und welche Themen wackeln. Ein Thema, bei dem eine
-    Frage falsch war, setzt du auf `wackelt`, wenn es auf `sitzt` stand. Ein Thema mit
+3.  Am Schluss: wie viele richtig, und welche Themen wackeln. "Halb" zählt wie falsch.
+    Ein Thema, bei dem eine Frage falsch war, setzt du auf `wackelt`, wenn es auf `sitzt` stand. Ein Thema mit
     nur richtigen Antworten änderst du nicht. Trag bei den geprüften Themen das heutige
     Datum in "Zuletzt" ein, aber nur, wo dort schon ein Datum stand: Ein Thema, das noch
     nie in einer normalen Runde dran war, soll seine Einführung noch bekommen. Schreibe

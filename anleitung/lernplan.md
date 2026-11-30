@@ -53,5 +53,6 @@ bis zur letzten Prüfung.
 
 ## Nachführen
 
-Gibt es `lernplan.md` schon, frag vor dem Ersetzen. Nach einer Abfragerunde fragst du
-nur dann, ob der Plan angepasst werden soll, wenn sich ein Stand geändert hat.
+Gibt es `lernplan.md` schon, frag vor dem Ersetzen. Wann nach einer Abfragerunde
+angepasst wird, steht in `anleitung/lerncoach.md`, Schritt 8. Beim Anpassen beginnt der
+neue Plan heute statt morgen, wenn heute noch nicht gelernt wurde.

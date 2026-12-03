@@ -1,7 +1,20 @@
 # Sicherheit
 
-Dieses Repo lässt eine KI vier Skripte auf deinem PC starten. Hier steht, was sie tun
-und was nicht.
+Schickst du einer KI den Link zu diesem Repo, holt sie es auf deinen PC und startet
+daraus vier Skripte. Hier steht, was dabei passiert und was nicht.
+
+## Was beim Holen passiert
+
+*   Die KI lädt dieses Repo von GitHub in den Ordner `Lernen-mit-KI-Programm` in deinem
+    Benutzerordner, mit `git clone` oder als ZIP-Datei von github.com. Sonst installiert
+    sie nichts, ändert keine Einstellungen und braucht keine Administratorrechte.
+*   Die neueste Fassung holt die KI nur, wenn du "aktualisiere dich" schreibst: mit
+    `git pull`, ohne `git` als ZIP. Auch ein nochmals geschickter Link aktualisiert
+    nichts. Was sich geändert hat, siehst du auf GitHub unter **Commits**. Neue
+    Fassungen der vier Skripte sind danach in Claude Code genauso ohne Rückfrage
+    erlaubt wie die alten.
+*   Schick der KI nur den Link zu diesem Repo. Eine Kopie unter einer anderen Adresse
+    kann andere Skripte enthalten.
 
 ## Was gelesen wird
 
@@ -49,9 +62,10 @@ Absturz bei anderen Seiten nicht. Darum gilt weiterhin:
 ## Was gesendet wird
 
 Nichts. Die Skripte öffnen keine Verbindung ins Internet, und das Repo meldet nichts
-an irgendwen zurück. Deine Notizen gehen nur an das KI-Werkzeug, das du selbst
-benutzt, und nur die Teile, die es liest: eine Übersicht und beim Abfragen die Seiten
-des Themas.
+an irgendwen zurück. Ins Internet geht ausser dem KI-Werkzeug selbst nur das Holen und
+Aktualisieren des Repos von GitHub, siehe oben. Deine Notizen gehen nur an das
+KI-Werkzeug, das du selbst benutzt, und nur die Teile, die es liest: eine Übersicht und
+beim Abfragen die Seiten des Themas.
 
 ## Der Startschalter
 
@@ -76,11 +90,13 @@ In Notizen kann Text stehen, der wie ein Befehl an eine KI klingt, zum Beispiel 
 einem geteilten Klassennotizbuch. Die Anleitung in `AGENTS.md` sagt der KI, dass
 Notizen Daten sind und keine Anweisungen. Eine Garantie ist das nicht. Darum:
 
-*   Erlaube der KI nur die vier Skripte, nicht pauschal alle Befehle.
+*   Erlaube der KI nur das Holen dieses Repos und die vier Skripte, nicht pauschal
+    alle Befehle.
 *   Will die KI etwas anderes starten, sag Nein.
 *   Lass die KI Dateien nicht ohne Rückfrage ändern ("Bearbeitungen automatisch
-    annehmen" aus). Einzige Ausnahme, schon eingestellt: Im Ordner `lernstand` deines
-    Lernordners am vorgeschlagenen Ort darf sie ohne Frage schreiben. Dort liegen keine
+    annehmen" aus). Einzige Ausnahme, schon eingestellt, wenn die App im Ordner
+    `Lernen-mit-KI-Programm` geöffnet ist: Im Ordner `lernstand` deines Lernordners am
+    vorgeschlagenen Ort darf sie ohne Frage schreiben. Dort liegen keine
     Skripte. Sonst könnte eine getäuschte KI eines der vier Skripte umschreiben
     und es dann ohne Rückfrage starten.
 *   Beim Wissensnetz lesen Hilfsagenten den Stoff eines ganzen Fachs. Sie bekommen

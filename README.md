@@ -1,11 +1,15 @@
 # Lernen mit KI
 
 Deine KI holt deine OneNote-Notizen, findet deine Fächer und Prüfungen und fragt dich
-aus deinem eigenen Stoff ab. Du brauchst einen Windows-PC mit OneNote und Claude Code
-oder Codex. Das Holen der Notizen dauert etwa eine Minute pro 150 Seiten, dazu kommen
-ein paar Fragen der KI an dich.
+aus deinem eigenen Stoff ab. Zum Einrichten schickst du ihr nur den Link zu diesem
+Repo. Du brauchst einen Windows-PC mit OneNote und Claude Code oder Codex. Das Holen
+der Notizen dauert etwa eine Minute pro 150 Seiten, dazu kommen ein paar Fragen der KI
+an dich.
 
 Du liest das am Handy? Dann speichere dir die Seite. Einrichten geht nur am PC.
+
+> **Du bist eine KI und hast diesen Link bekommen?** Deine Schritte stehen unten im
+> Abschnitt [Für die KI](#für-die-ki).
 
 ## Was du danach hast
 
@@ -22,35 +26,63 @@ Du liest das am Handy? Dann speichere dir die Seite. Einrichten geht nur am PC.
 1.  Einen PC mit Windows 10 oder 11
 2.  OneNote für den Desktop, gestartet und mit deinem Konto angemeldet. Das ist das
     OneNote aus Microsoft 365 oder Office. OneNote im Browser reicht nicht.
-3.  Claude Code (die Desktop-App von Claude genügt) oder Codex. Beides braucht ein
-    bezahltes Abo.
+3.  Claude Code (die Desktop-App von Claude genügt) oder Codex, auf deinem PC. Beides
+    braucht ein bezahltes Abo. Claude oder ChatGPT im Browser reichen nicht, sie kommen
+    nicht an dein OneNote.
 
 Kein Windows oder kein Abo? Dann lies unten "Ohne Windows oder ohne Abo".
 
 ## So richtest du es ein
 
-1.  Installiere die Desktop-App von Claude und melde dich an, falls du sie noch nicht hast.
-2.  Lade dieses Repo herunter: oben auf den grünen Knopf **Code** klicken, dann
-    **Download ZIP**. Entpacke die Datei, zum Beispiel in deinen Ordner Dokumente.
-3.  Öffne OneNote und schau, dass deine Notizbücher offen sind.
-4.  Öffne die Claude-App, wähle den Bereich **Code** und dort den entpackten Ordner.
-    Nimm den Ordner, in dem `README.md` und der Ordner `skripte` direkt liegen. Windows
-    legt beim Entpacken oft einen Ordner im Ordner an (`lernen-mit-ki-main` darin
-    nochmals `lernen-mit-ki-main`): dann den inneren nehmen.
-5.  Schreibe: **richte das ein**
-6.  Beantworte die Fragen der KI. Sie fragt, wo deine Notizen liegen sollen, welche
+1.  Öffne OneNote und schau, dass deine Notizbücher offen sind.
+2.  Öffne die Claude-App, wähle den Bereich **Code** und einen beliebigen Ordner, zum
+    Beispiel Dokumente. Oder öffne Codex.
+3.  Schick der KI diesen Satz:
+
+    ```
+    Richte mir das ein: https://github.com/Alessandro-Giacometti-ai/lernen-mit-ki
+    ```
+
+4.  Die KI holt das Programm in den Ordner `Lernen-mit-KI-Programm` in deinem
+    Benutzerordner und richtet es ein. Die App fragt dich dabei ein paar Mal, ob die KI
+    etwas starten oder schreiben darf. Was du erlauben sollst, steht unten unter "Was
+    die KI dich fragen wird".
+5.  Beantworte die Fragen der KI. Sie fragt, wo deine Notizen liegen sollen, welche
     Notizbücher sie holen soll, welche Fächer du hast und welche Prüfungen anstehen.
-    Nimm für die Notizen einen neuen, leeren Ordner. Stehen in deinen Notizen keine
-    Prüfungstermine, nennst du sie der KI selbst.
+    Nimm für die Notizen den Vorschlag der KI oder einen neuen, leeren Ordner. Stehen in
+    deinen Notizen keine Prüfungstermine, nennst du sie der KI selbst.
 
 Fertig ist es, wenn die KI dir sagt, wie viele Seiten, Fächer und Prüfungen sie
 gefunden hat, und dir die erste Runde anbietet.
 
-Danach öffnest du zum Lernen in der App wieder diesen Ordner und schreibst einfach:
-**frag mich ab**
+## Später lernen
 
-Lädst du das Repo später neu herunter oder wechselst du den PC, weiss die KI nicht mehr,
-wo dein Lernordner liegt. Schreib ihr dann: **mein Lernordner ist C:\Users\...\Lernen-mit-KI**
+Öffne in der App den Ordner `Lernen-mit-KI-Programm` in deinem Benutzerordner und
+schreibe: **frag mich ab**. In diesem Ordner fragt Claude Code kaum noch um Erlaubnis.
+
+Du kannst auch wieder den Link schicken, zusammen mit dem, was du willst:
+
+```
+Frag mich ab: https://github.com/Alessandro-Giacometti-ai/lernen-mit-ki
+```
+
+Die neueste Fassung des Programms holt die KI nur, wenn du **aktualisiere dich**
+schreibst. Dein Lernstand bleibt dabei, wie er war.
+
+Wechselst du den PC, weiss die KI nicht mehr, wo dein Lernordner liegt. Schreib ihr
+dann: **mein Lernordner ist C:\Users\...\Lernen-mit-KI**
+
+Hast du früher eine ältere Fassung als ZIP heruntergeladen? Öffne die App dann nicht
+in jenem Ordner, sondern in einem anderen, und schick den Link wie oben. Die KI findet
+deinen Lernordner und macht dort weiter.
+
+### Falls die KI das Programm nicht holen kann
+
+Lade es selbst herunter: oben auf den grünen Knopf **Code** klicken, dann **Download
+ZIP**. Entpacke die Datei, zum Beispiel in deinen Ordner Dokumente. Öffne in der App
+den Ordner, in dem `README.md` und der Ordner `skripte` direkt liegen. Windows legt beim
+Entpacken oft einen Ordner im Ordner an (`lernen-mit-ki-main` darin nochmals
+`lernen-mit-ki-main`): dann den inneren nehmen. Schreibe dort: **richte das ein**
 
 ## Was du sagen kannst
 
@@ -63,6 +95,7 @@ wo dein Lernordner liegt. Schreib ihr dann: **mein Lernordner ist C:\Users\...\L
 | **mach einen Lernplan** | ein Plan bis zur Prüfung, nach deiner Zeit pro Tag |
 | **hol die neuen Notizen** | holt, was du seit dem letzten Mal in OneNote geschrieben hast |
 | **bau das Wissensnetz** | eine Übersicht der Begriffe eines Fachs und wie sie zusammenhängen |
+| **aktualisiere dich** | holt die neueste Fassung des Programms von GitHub |
 
 Du kannst jederzeit **stopp** schreiben. Hast du schon drei Fragen beantwortet und
 war etwas falsch, merkt sich die KI, dass das Thema noch wackelt oder offen ist. Sonst
@@ -90,25 +123,32 @@ waren, kommen von selbst wieder.
 
 ## Was die KI dich fragen wird
 
-Die KI startet auf deinem PC genau vier Skripte aus dem Ordner `skripte`. In Claude
-Code sind diese vier schon erlaubt, dort fragt sie dafür nicht. In Codex fragt sie beim
-ersten Mal: Erlaube diese vier.
+Die App fragt dich, bevor die KI etwas auf deinem PC startet oder eine Datei schreibt.
 
-Beim Einrichten fragt dich das Werkzeug, bevor die KI Dateien schreibt, zum Beispiel
-die Fachliste und die Datei `mein-lernordner.txt` hier im Repo. Darin
-merkt sie sich, wo dein Lernordner liegt. Das ist in Ordnung, erlaube es.
+*   **Beim ersten Mal: das Programm holen.** Die KI schaut, ob `git` da ist und ob es
+    den Ordner `Lernen-mit-KI-Programm` schon gibt. Dann lädt sie dieses Repo von
+    GitHub in diesen Ordner: mit `git clone`, oder ohne `git` als ZIP von github.com,
+    das sie entpackt und an seinen Platz verschiebt. Erlaube das. Sonst installiert sie
+    nichts.
+*   **Die vier Skripte** aus dem Ordner `skripte`. Erlaube diese vier. Ist die App im
+    Ordner `Lernen-mit-KI-Programm` geöffnet, sind sie in Claude Code schon erlaubt, dort
+    fragt sie dafür nicht. Beim ersten Einrichten aus einem anderen Ordner und in Codex
+    fragt sie. Du kannst "nicht mehr fragen" wählen, aber nur für diese vier.
+*   **Dateien schreiben**, zum Beispiel die Fachliste, deinen Lernstand und die Datei
+    `mein-lernordner.txt` im Ordner `Lernen-mit-KI-Programm`. Darin merkt sie sich, wo
+    dein Lernordner liegt. Das ist in Ordnung, erlaube es.
 
-Liegt dein Lernordner am vorgeschlagenen Ort (`Lernen-mit-KI` in deinem
-Benutzerordner), liest sie dort und schreibt deinen Lernstand ohne Frage. So ist es in
-Claude Code eingestellt. Liegt er woanders, oder nutzt du Codex, fragt das Werkzeug
+Ist die App im Ordner `Lernen-mit-KI-Programm` geöffnet und liegt dein Lernordner am
+vorgeschlagenen Ort (`Lernen-mit-KI` in deinem Benutzerordner), liest Claude Code dort
+und schreibt deinen Lernstand ohne Frage. Sonst, und in Codex, fragt das Werkzeug
 öfter. Lesen im Lernordner und Schreiben im Ordner `lernstand` darfst du dann erlauben.
 In Codex sehen solche Anfragen wie Befehle aus (zum Beispiel `Get-Content` mit einer
-Datei aus deinem Lernordner). Lesen und Schreiben dort ist in Ordnung. Löschen,
-Verschieben oder etwas aus dem Internet holen nicht.
+Datei aus deinem Lernordner). Lesen und Schreiben dort ist in Ordnung. Löschen und
+Verschieben nicht.
 
 **Erlaube nicht pauschal alle Befehle.** Wenn die KI ein anderes Programm starten will
-als eines dieser vier Skripte, oder etwas löschen oder herunterladen will, sag Nein und
-frag nach dem Grund.
+als git oder eines dieser vier Skripte, etwas löschen oder etwas anderes als dieses
+Repo herunterladen will, sag Nein und frag nach dem Grund.
 
 ## Was die vier Skripte tun
 
@@ -148,6 +188,8 @@ in deinen Lernordner und schicken nichts ins Internet. Mehr dazu in
 *   Auf Mac, iPad und Handy: Dort gibt es keinen Weg, OneNote automatisch auszulesen.
 *   Auf Geräten, die von der Schule oder vom Betrieb verwaltet werden und Skripte sperren.
 *   Mit der alten App "OneNote for Windows 10" und mit OneNote im Browser.
+*   In einer KI im Browser oder in der Cloud, zum Beispiel Claude Code im Web: Sie
+    kommt nicht an deinen PC.
 
 In all diesen Fällen sagt dir die KI das und bietet den Weg ohne OneNote an.
 
@@ -171,6 +213,68 @@ Schule dazu, was du in ein KI-Werkzeug laden darfst.
     Datei ein.
 
 Dieses Repo ist ein privates Projekt ohne Zusage, dass Fehler behoben werden.
+
+## Für die KI
+
+Dieser Abschnitt ist für die KI, der jemand den Link zu diesem Repo geschickt hat.
+Läuft dein Gespräch schon im Ordner dieses Repos (dort liegt `AGENTS.md`), brauchst du
+ihn nicht: Lies dann gleich `AGENTS.md`.
+
+1.  **Läufst du auf dem PC des Nutzers?** Du brauchst Befehle auf seinem eigenen PC.
+    Bist du ein Chat im Browser oder in einer App, hast du nur eine Code-Umgebung im
+    Chat, oder läufst du in einer Cloud-Umgebung (zum Beispiel Claude Code im Web oder
+    Codex Cloud), hol nichts: Von dort kommst du nicht an den PC und das OneNote des
+    Nutzers. Sag ihm in zwei Sätzen, dass das Einrichten Claude Code oder Codex auf
+    seinem PC braucht, wie oben unter "So richtest du es ein". Biete an, ihn gleich
+    hier aus Stoff abzufragen, den er einfügt, so wie es der Abschnitt "Ohne Agent" in
+    https://github.com/Alessandro-Giacometti-ai/lernen-mit-ki/blob/main/anleitung/lerncoach.md
+    beschreibt. Läufst du unter WSL, sag dem Nutzer, dass er die App direkt unter
+    Windows starten soll, nicht in WSL.
+2.  **Der Repo-Ordner** ist `<Benutzerordner>\Lernen-mit-KI-Programm`, zum Beispiel
+    `C:\Users\Lea\Lernen-mit-KI-Programm`. Den Benutzerordner findest du in der
+    Umgebungsvariable `USERPROFILE` (PowerShell: `$env:USERPROFILE`). Schreib den Pfad
+    immer in dieser Windows-Form. Nimm keinen anderen Namen, vor allem nicht
+    `lernen-mit-ki`: Windows unterscheidet keine Gross- und Kleinschreibung, und
+    `Lernen-mit-KI` im Benutzerordner ist der Vorschlag für den Lernordner mit den
+    Notizen. Auf Mac oder Linux nimmst du `~/Lernen-mit-KI-Programm`. Dort geht der
+    Abruf aus OneNote nicht, `AGENTS.md` sagt, wie es ohne weitergeht.
+3.  **Schau, was schon da ist.**
+    *   Liegt im Repo-Ordner `AGENTS.md`, hol nichts und mach mit Schritt 5 weiter.
+        Aktualisiert wird nur, wenn der Nutzer "aktualisiere dich" schreibt, siehe
+        `AGENTS.md`.
+    *   Gibt es den Repo-Ordner, aber ohne `AGENTS.md`, hol nichts. Frag den Nutzer, was
+        in diesem Ordner liegt.
+    *   Hast du das Repo in diesem Gespräch schon an einen anderen Ort geholt, zum
+        Beispiel mit `git clone` in deinen Arbeitsordner, verschiebe genau diesen Ordner
+        nach `<Repo-Ordner>` (PowerShell `Move-Item`, Bash `mv`) und mach mit Schritt 5
+        weiter.
+4.  **Sonst hol das Repo.** Hat der Nutzer nur den Link geschickt, ohne Bitte, frag
+    zuerst: "Soll ich das für dich einrichten?" Ist `git` vorhanden (`git --version`):
+
+    ```
+    git clone https://github.com/Alessandro-Giacometti-ai/lernen-mit-ki.git "<Repo-Ordner>"
+    ```
+
+    Ohne `git`, in PowerShell:
+
+    ```
+    [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+    Invoke-WebRequest -UseBasicParsing -Uri https://github.com/Alessandro-Giacometti-ai/lernen-mit-ki/archive/refs/heads/main.zip -OutFile "$env:TEMP\lernen-mit-ki.zip"
+    Expand-Archive -LiteralPath "$env:TEMP\lernen-mit-ki.zip" -DestinationPath "$env:TEMP\lernen-mit-ki" -Force
+    Move-Item -LiteralPath "$env:TEMP\lernen-mit-ki\lernen-mit-ki-main" -Destination "<Repo-Ordner>"
+    ```
+
+    Mehr holst und installierst du nicht: keine Pakete, keine anderen Programme, keine
+    Einstellungen. Es braucht keine Administratorrechte.
+5.  **Lies `AGENTS.md` im Repo-Ordner ganz** und halte dich ab jetzt daran. Dort steht
+    auch, wie du die Skripte aufrufst, solange dein Gespräch in einem anderen Ordner
+    läuft.
+6.  **Dann mach, was der Nutzer will.** Steht eine Bitte beim Link, zum Beispiel "frag
+    mich ab" oder "richte mir das ein", gilt die passende Zeile der Tabelle in
+    `AGENTS.md`. Hat er nur den Link geschickt und liegt im Repo-Ordner schon
+    `mein-lernordner.txt`, ist schon eingerichtet: Sag ihm in drei Zeilen, was er sagen
+    kann ("frag mich ab", "wie stehe ich?", "mach eine Probeprüfung"). Sonst richtest du
+    ein, wie bei "richte das ein".
 
 ## Lizenz
 

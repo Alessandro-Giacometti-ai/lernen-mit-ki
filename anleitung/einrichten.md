@@ -10,12 +10,24 @@ worden. Frag dann: "Du hast schon einen Lernordner (<Pfad>). Soll ich dort weite
 Bei Ja überspringst du die Fragen, deren Antwort schon da ist (Fachliste, bestehende
 Lernstand-Dateien), und ersetzt nichts ohne Rückfrage.
 
+Fehlt die Datei, liegt aber im vorgeschlagenen oder vom Nutzer genannten Ordner schon
+`index.md` oder ein Ordner `lernstand`, ist es ein Lernordner von früher, zum Beispiel
+aus einer älteren Fassung oder einer anderen Kopie des Repos. Frag: "Dort liegt schon
+ein Lernordner von dir. Soll ich dort weitermachen?" Bei Ja gilt dasselbe wie oben.
+
 Frage den Nutzer, wo seine Notizen und sein Lernstand liegen sollen. Schlage
 `C:\Users\<Name>\Lernen-mit-KI` vor, genau in dieser Schreibweise. Den Teil
 `C:\Users\<Name>` liest du aus dem Pfad des Repo-Ordners ab. Nimm den Vorschlag, wenn er
 zustimmt. Nur an diesem Ort darf die KI in Claude Code ohne Rückfrage lesen und den
-Lernstand schreiben. Will der Nutzer einen anderen Ort, sag ihm, dass das Werkzeug dann
-öfter um Erlaubnis fragt.
+Lernstand schreiben, sobald die App im Repo-Ordner geöffnet ist. Will der Nutzer einen
+anderen Ort, sag ihm, dass das Werkzeug dann öfter um Erlaubnis fragt. Der Lernordner
+ist nie der Repo-Ordner und liegt nie darin.
+
+Läuft dein Gespräch nicht im Repo-Ordner, weil du das Repo eben über den Link geholt
+hast, sag dem Nutzer einmal: "Die App fragt jetzt ein paar Mal, ob ich die Skripte
+starten und Dateien schreiben darf. Erlaube das. Öffnest du die App später im Ordner
+<Repo-Ordner>, fragt sie seltener."
+Die Skripte rufst du dann mit vollem Pfad auf, wie in `AGENTS.md` unter "Die Skripte".
 
 Der Lernordner muss ein neuer, leerer Ordner sein. Nimm nie einen Ordner, in dem der
 Nutzer schon eigene Dateien hat (Dokumente, Desktop, ein Notiz-Ordner): Die Skripte
@@ -124,7 +136,9 @@ Für jede bestätigte Prüfung:
     Seiten, die zu keinem Thema passen, bleiben weg. Sag dem Nutzer, wie viele das sind.
     Reine Linklisten und Lösungsseiten ordnest du keinem Thema zu.
 4.  Lass den Nutzer bestätigen, was davon an der Prüfung drankommt.
-5.  Lege die Lernstand-Datei im Format aus `AGENTS.md` an. Jedes Thema beginnt mit
+5.  Gibt es für diese Prüfung schon eine Lernstand-Datei, legst du sie nicht neu an:
+    Der Stand darin bleibt. Neue Themen ergänzt du dort nur nach Rückfrage.
+    Sonst lege die Lernstand-Datei im Format aus `AGENTS.md` an. Jedes Thema beginnt mit
     Stand `offen`, in "Seiten" stehen die Dateinamen. Stammt der Termin vom Nutzer und
     nicht aus einer Seite, schreibst du `Quelle des Termins: Angabe des Nutzers`.
 
@@ -135,11 +149,13 @@ Schreibe zum Schluss `lernstand/_alle.md`.
 Sag dem Nutzer in drei Zeilen, was jetzt da ist: wie viele Seiten, welche Fächer,
 welche Prüfungen. Sag ihm dann, wie es ab jetzt geht:
 
-> Zum Lernen öffnest du in der App wieder diesen Ordner und schreibst "frag mich ab".
-> Weitere Sätze: "wie stehe ich?", "mach eine Probeprüfung", "erklär mir ...",
-> "hol die neuen Notizen".
+> Zum Lernen öffnest du in der App den Ordner <Repo-Ordner> und schreibst "frag mich
+> ab". Dort fragt die App kaum noch um Erlaubnis. Du kannst mir auch wieder den Link
+> schicken, mit "frag mich ab" dazu. Weitere Sätze: "wie stehe ich?", "mach eine
+> Probeprüfung", "erklär mir ...", "hol die neuen Notizen".
 
- Frage dann: "Soll ich dir aus den Terminen einen Lernplan machen?"
+Für `<Repo-Ordner>` setzt du den echten Pfad ein. Frage dann: "Soll ich dir aus den
+Terminen einen Lernplan machen?"
 Bei Ja folgst du `anleitung/lernplan.md`.
 
 Frag danach: "Soll ich für das Fach der nächsten Prüfung ein Wissensnetz bauen? Ich

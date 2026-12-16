@@ -12,7 +12,7 @@ $wert = 0
 
 function Melde([string]$text) { $script:zeilen += $text; Write-Output $text }
 function Ende {
-    if ($Bericht -and $script:wert -ne 15 -and (Test-Path -LiteralPath $Lernordner)) {
+    if ($Bericht -and $script:wert -ne 15 -and $script:wert -ne 18 -and (Test-Path -LiteralPath $Lernordner)) {
         $version = ''
         $versionsDatei = Join-Path (Split-Path -Parent $PSScriptRoot) 'VERSION'
         if (Test-Path -LiteralPath $versionsDatei) { $version = (Get-Content -LiteralPath $versionsDatei -TotalCount 1) }
@@ -39,6 +39,20 @@ if ($PSVersionTable.PSVersion -lt [version]'5.1') {
     $wert = 14; Melde 'PowerShell ist älter als 5.1. Bitte Windows aktualisieren.'; Ende
 }
 Melde 'PowerShell: in Ordnung'
+
+# Der Lernordner liegt auf diesem PC. Auf einem Netzwerkpfad würden die Notizen an einen anderen Rechner gehen.
+# Geprüft werden nur der Text des Pfads und die Art des Laufwerks. Eine Verbindung wird dafür nicht geöffnet.
+$lokal = $false
+try {
+    $voll = [IO.Path]::GetFullPath($Lernordner)
+    if (-not $voll.StartsWith('\\')) {
+        $lokal = $true
+        if ($voll -match '^[A-Za-z]:' -and (New-Object IO.DriveInfo([IO.Path]::GetPathRoot($voll))).DriveType -eq [IO.DriveType]::Network) { $lokal = $false }
+    }
+} catch { }
+if (-not $lokal) {
+    $wert = 18; Melde 'Der Lernordner liegt nicht auf diesem PC (Netzwerkpfad oder Netzlaufwerk), oder der Pfad ist ungültig. Bitte einen Ordner auf diesem PC wählen, zum Beispiel im Benutzerordner.'; Ende
+}
 
 # Lernordner: neu und leer, oder er enthält nur, was dieses Lernsystem anlegt.
 # In einen fremden, gefüllten Ordner schreiben die Skripte nicht: Sie würden dort Dateien wie index.md ersetzen.

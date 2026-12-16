@@ -11,6 +11,21 @@ $ziel = Join-Path $Lernordner 'notizen'
 $bilderOrdner = Join-Path $ziel '_bilder'
 $liste = Join-Path $roh '_seiten.json'
 
+# Der Lernordner liegt auf diesem PC. Auf einem Netzwerkpfad würden die Notizen an einen anderen Rechner gehen.
+# Geprüft werden nur der Text des Pfads und die Art des Laufwerks. Eine Verbindung wird dafür nicht geöffnet.
+$lokal = $false
+try {
+    $voll = [IO.Path]::GetFullPath($Lernordner)
+    if (-not $voll.StartsWith('\\')) {
+        $lokal = $true
+        if ($voll -match '^[A-Za-z]:' -and (New-Object IO.DriveInfo([IO.Path]::GetPathRoot($voll))).DriveType -eq [IO.DriveType]::Network) { $lokal = $false }
+    }
+} catch { }
+if (-not $lokal) {
+    Write-Output 'Der Lernordner liegt nicht auf diesem PC (Netzwerkpfad oder Netzlaufwerk), oder der Pfad ist ungültig. Bitte einen Ordner auf diesem PC wählen, zum Beispiel im Benutzerordner.'
+    exit 18
+}
+
 # In einen fremden, gefüllten Ordner schreiben die Skripte nicht: Sie würden dort Dateien ersetzen.
 $eigene = '_roh', 'notizen', 'netz', 'lernstand', 'eigenes', 'index.md', 'fundstellen.md', 'fachliste.json', 'lernplan.md', 'diagnose.txt'
 if ((Test-Path -LiteralPath $Lernordner) -and @(Get-ChildItem -LiteralPath $Lernordner -Force | Where-Object { $eigene -notcontains $_.Name } | Select-Object -First 1).Count -gt 0) {
@@ -179,7 +194,12 @@ function Html-Md([string]$html, $seite, [string]$htmOrdner) {
                 $stil = Attribut $rest 'style'
                 if ($tag -eq 'a') {
                     $href = Attribut $rest 'href'
-                    if ($href) { [void]$st.Puffer.Append('['); $ende = '](' + $href + ')' }
+                    # Nur gewöhnliche Adressen werden ein Link, alles andere (zum Beispiel javascript: oder file:) bleibt Text.
+                    # Zeichen, die den Link vorzeitig beenden würden, werden kodiert.
+                    if ($href -match '^(https?|mailto|onenote):') {
+                        $href = $href -replace '\s', '%20' -replace '\(', '%28' -replace '\)', '%29'
+                        [void]$st.Puffer.Append('['); $ende = '](' + $href + ')'
+                    }
                 } elseif ($tag -in 'b', 'strong' -or $stil -match 'font-weight:\s*bold') { [void]$st.Puffer.Append('**'); $ende = '**' }
                 elseif ($tag -in 'i', 'em' -or $stil -match 'font-style:\s*italic') { [void]$st.Puffer.Append('*'); $ende = '*' }
                 $st.Stil.Push($ende)
@@ -217,16 +237,21 @@ function Seite-Md($seite) {
     $html = [IO.File]::ReadAllText($datei, [Text.Encoding]::UTF8)
     $inhalt = (@(Html-Md $html $seite $roh) -join "`n")
     $inhalt = ($inhalt -replace "(`n){3,}", "`n`n").Trim()
+    # Titel und Namen stammen aus OneNote. Ein Zeilenumbruch darin könnte im Kopf ein Feld vortäuschen.
+    $umbruch = '[\r\n\u0085\u2028\u2029]+'
+    $titel = ([string]$seite.titel) -replace $umbruch, ' '
+    $notizbuch = ([string]$seite.notizbuch) -replace $umbruch, ' '
+    $abschnitt = ([string]$seite.abschnitt) -replace $umbruch, ' '
     $kopf = @(
         '---'
-        ('titel: "{0}"' -f ($seite.titel -replace '"', '\"'))
-        ('notizbuch: "{0}"' -f ($seite.notizbuch -replace '"', '\"'))
-        ('abschnitt: "{0}"' -f ($seite.abschnitt -replace '"', '\"'))
+        ('titel: "{0}"' -f ($titel -replace '"', '\"'))
+        ('notizbuch: "{0}"' -f ($notizbuch -replace '"', '\"'))
+        ('abschnitt: "{0}"' -f ($abschnitt -replace '"', '\"'))
         ('stand: {0}' -f (Zeit-Text $seite.stand))
         ('kurz: {0}' -f $seite.kurz)
         '---'
         ''
-        ('# ' + $seite.titel)
+        ('# ' + $titel)
         ''
         ''
     ) -join "`n"

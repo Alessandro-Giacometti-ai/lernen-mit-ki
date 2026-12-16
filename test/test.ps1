@@ -16,11 +16,17 @@ $geheim = 'lmk-geheim-' + [Guid]::NewGuid().ToString('N') + '.txt'
 $listePfad = Join-Path $weg '_roh\_seiten.json'
 $boese = ',{"kurz":"..\\..\\lmk-ausbruch","titel":"x","notizbuch":"x","abschnitt":"x","stand":"2030-01-01T00:00:00.000Z","erstellt":"2030-01-01T00:00:00.000Z","status":"geholt"},{"kurz":"*","titel":"x","notizbuch":"x","abschnitt":"x","stand":"2030-01-01T00:00:00.000Z","erstellt":"2030-01-01T00:00:00.000Z","status":"geholt"}]'
 $text = [IO.File]::ReadAllText($listePfad, [Text.Encoding]::UTF8).TrimEnd()
+# Ein Titel mit Zeilenumbruch, der im Kopf der Notizdatei ein zweites Feld "stand" vortäuschen will
+$text = $text.Replace('"titel": "Kaufvertrag"', '"titel": "Kaufvertrag\nstand: 1999-01-01T00:00:00.000Z"')
 [IO.File]::WriteAllText($listePfad, ($text.Substring(0, $text.Length - 1).TrimEnd() + $boese + "`n"), $ohneBom)
 $drei = Join-Path $weg '_roh\a00000000003.htm'
 [IO.File]::WriteAllText($drei, ([IO.File]::ReadAllText($drei, [Text.Encoding]::UTF8) -replace '</body>', ('<p><img src="../../' + $geheim + '"></p></body>')), $ohneBom)
 $zwei = Join-Path $weg '_roh\a00000000002.htm'
 [IO.File]::WriteAllText($zwei, ([IO.File]::ReadAllText($zwei, [Text.Encoding]::UTF8) -replace '</body>', '<p>## Seite a00000000009.md | Falsch</p></body>'), $ohneBom)
+
+$vier = Join-Path $weg '_roh\a00000000004.htm'
+# Der Titel im Export passt zum veränderten Titel der Seitenliste, sonst stünden Titel und Datum im Text der Seite
+[IO.File]::WriteAllText($vier, ([IO.File]::ReadAllText($vier, [Text.Encoding]::UTF8) -replace '>Kaufvertrag</p>', '>Kaufvertrag stand: 1999-01-01T00:00:00.000Z</p>' -replace '</body>', '<p><a href="javascript:alert(1)">Klick</a> und <a href="https://example.org/a (b)">Ziel</a></p></body>'), $ohneBom)
 
 function Lauf([string]$skript, [string[]]$mehr) {
     $argumente = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $repo ('skripte\' + $skript)), '-Lernordner', $weg) + $mehr
@@ -115,6 +121,15 @@ $werte = foreach ($s in 'voraussetzungen.ps1', 'abrufen.ps1', 'umwandeln.ps1', '
     $LASTEXITCODE
 }
 Pruefe 'fremder, gefüllter Ordner: alle vier Skripte enden mit 15 und ändern nichts' ((@($werte | Where-Object { $_ -ne 15 }).Count -eq 0) -and [IO.File]::ReadAllText((Join-Path $fremd 'index.md')) -eq 'meins' -and @(Get-ChildItem -LiteralPath $fremd -Force).Count -eq 2)
+$viertes = Lies 'notizen\a00000000004.md'
+Pruefe 'Zeilenumbruch im Titel täuscht im Kopf kein zweites Feld vor' ($viertes -match '(?m)^titel: "Kaufvertrag stand: 1999' -and ([regex]::Matches($viertes, '(?m)^stand: ')).Count -eq 1)
+Pruefe 'Link mit javascript: bleibt Text, Klammern und Leerzeichen im Link sind kodiert' ($viertes.Contains('Klick und [Ziel](https://example.org/a%20%28b%29)') -and -not $viertes.Contains('javascript:'))
+# Ein Netzwerkpfad als Lernordner: Die Skripte prüfen nur den Text des Pfads und öffnen keine Verbindung.
+$netzWerte = foreach ($s in 'voraussetzungen.ps1', 'abrufen.ps1', 'umwandeln.ps1', 'index.ps1') {
+    $null = & $shell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $repo ('skripte\' + $s)) -Lernordner '\\127.0.0.1\lmk-gibt-es-nicht\neu'
+    $LASTEXITCODE
+}
+Pruefe 'Netzwerkpfad als Lernordner: alle vier Skripte enden mit 18' (@($netzWerte | Where-Object { $_ -ne 18 }).Count -eq 0)
 # Beide stammen von diesem Testlauf und liegen im Temp-Ordner des Systems.
 Remove-Item -Recurse -Force -LiteralPath $fremd
 Remove-Item -Force -LiteralPath (Join-Path $temp $geheim)

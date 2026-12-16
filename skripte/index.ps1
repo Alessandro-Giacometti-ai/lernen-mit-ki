@@ -25,6 +25,21 @@ $ordner = Join-Path $Lernordner 'notizen'
 $heuteTag = (Get-Date).Date
 if ($Heute) { $heuteTag = [datetime]::ParseExact($Heute, 'yyyy-MM-dd', $kultur) }
 
+# Der Lernordner liegt auf diesem PC. Auf einem Netzwerkpfad würden die Notizen an einen anderen Rechner gehen.
+# Geprüft werden nur der Text des Pfads und die Art des Laufwerks. Eine Verbindung wird dafür nicht geöffnet.
+$lokal = $false
+try {
+    $voll = [IO.Path]::GetFullPath($Lernordner)
+    if (-not $voll.StartsWith('\\')) {
+        $lokal = $true
+        if ($voll -match '^[A-Za-z]:' -and (New-Object IO.DriveInfo([IO.Path]::GetPathRoot($voll))).DriveType -eq [IO.DriveType]::Network) { $lokal = $false }
+    }
+} catch { }
+if (-not $lokal) {
+    Write-Output 'Der Lernordner liegt nicht auf diesem PC (Netzwerkpfad oder Netzlaufwerk), oder der Pfad ist ungültig. Bitte einen Ordner auf diesem PC wählen, zum Beispiel im Benutzerordner.'
+    exit 18
+}
+
 # In einen fremden, gefüllten Ordner schreiben die Skripte nicht: Sie würden dort Dateien wie index.md ersetzen.
 $eigene = '_roh', 'notizen', 'netz', 'lernstand', 'eigenes', 'index.md', 'fundstellen.md', 'fachliste.json', 'lernplan.md', 'diagnose.txt'
 if ((Test-Path -LiteralPath $Lernordner) -and @(Get-ChildItem -LiteralPath $Lernordner -Force | Where-Object { $eigene -notcontains $_.Name } | Select-Object -First 1).Count -gt 0) {

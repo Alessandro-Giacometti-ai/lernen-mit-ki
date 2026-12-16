@@ -16,6 +16,21 @@ $utf8 = New-Object Text.UTF8Encoding($false)
 $roh = Join-Path $Lernordner '_roh'
 $listenDatei = Join-Path $roh '_seiten.json'
 
+# Der Lernordner liegt auf diesem PC. Auf einem Netzwerkpfad würden die Notizen an einen anderen Rechner gehen.
+# Geprüft werden nur der Text des Pfads und die Art des Laufwerks. Eine Verbindung wird dafür nicht geöffnet.
+$lokal = $false
+try {
+    $voll = [IO.Path]::GetFullPath($Lernordner)
+    if (-not $voll.StartsWith('\\')) {
+        $lokal = $true
+        if ($voll -match '^[A-Za-z]:' -and (New-Object IO.DriveInfo([IO.Path]::GetPathRoot($voll))).DriveType -eq [IO.DriveType]::Network) { $lokal = $false }
+    }
+} catch { }
+if (-not $lokal) {
+    Write-Output 'Der Lernordner liegt nicht auf diesem PC (Netzwerkpfad oder Netzlaufwerk), oder der Pfad ist ungültig. Bitte einen Ordner auf diesem PC wählen, zum Beispiel im Benutzerordner.'
+    exit 18
+}
+
 # Ein Lernordner ist neu und leer, oder er enthält nur, was dieses Lernsystem anlegt.
 # In einen fremden, gefüllten Ordner schreiben die Skripte nicht: Sie würden dort Dateien wie index.md ersetzen.
 $eigene = '_roh', 'notizen', 'netz', 'lernstand', 'eigenes', 'index.md', 'fundstellen.md', 'fachliste.json', 'lernplan.md', 'diagnose.txt'

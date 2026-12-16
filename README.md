@@ -30,7 +30,8 @@ Du liest das am Handy? Dann speichere dir die Seite. Einrichten geht nur am PC.
     braucht ein bezahltes Abo. Claude oder ChatGPT im Browser reichen nicht, sie kommen
     nicht an dein OneNote.
 
-Kein Windows oder kein Abo? Dann lies unten "Ohne Windows oder ohne Abo".
+Du hast einen Mac? Dann lies unten "Auf dem Mac". Kein Abo? Dann lies "Ohne Windows
+oder ohne Abo".
 
 ## So richtest du es ein
 
@@ -196,13 +197,59 @@ PC liegen: Einen Ordner auf einem anderen Rechner im Netzwerk lehnen sie ab. Meh
 
 ## Wo es nicht läuft
 
-*   Auf Mac, iPad und Handy: Dort gibt es keinen Weg, OneNote automatisch auszulesen.
+*   Auf iPad und Handy.
+*   Auf dem Mac geht das automatische Holen aus OneNote nicht. Lernen geht dort
+    trotzdem, siehe "Auf dem Mac".
 *   Auf Geräten, die von der Schule oder vom Betrieb verwaltet werden und Skripte sperren.
 *   Mit der alten App "OneNote for Windows 10" und mit OneNote im Browser.
 *   In einer KI im Browser oder in der Cloud, zum Beispiel Claude Code im Web: Sie
     kommt nicht an deinen PC.
 
 In all diesen Fällen sagt dir die KI das und bietet den Weg ohne OneNote an.
+
+## Auf dem Mac
+
+Abfragen, Lernstand und Lernplan gehen auf dem Mac gleich wie unter Windows. Was fehlt,
+ist das automatische Holen aus OneNote: Deinen Stoff legst du selbst in den Lernordner.
+Du brauchst auch hier Claude Code oder Codex auf deinem Mac.
+
+**Auf dem Mac noch nicht von mir getestet.** Das kleine Skript für den Mac ist nur
+unter Linux geprüft. Geht bei dir etwas nicht, schreib es unter **Issues**.
+
+1.  Öffne die Claude-App, wähle den Bereich **Code** und schick den Satz von oben
+    ("Richte mir das ein: ..."). Die KI holt das Programm in den Ordner
+    `Lernen-mit-KI-Programm` in deinem Benutzerordner und legt daneben den Lernordner
+    `Lernen-mit-KI` mit dem Ordner `eigenes` an.
+2.  Leg deinen Stoff in `eigenes`, pro Fach ein Unterordner:
+    *   **Aus OneNote:** Seite öffnen, dann oben im Menü **Datei**, **Als PDF
+        speichern**. OneNote für Mac speichert so nur eine Seite aufs Mal. Fang mit den
+        Seiten für die nächste Prüfung an. Du kannst auch den Text einer Seite
+        markieren, kopieren und als Textdatei speichern.
+    *   **Alles andere:** PDF und Textdateien einfach hineinlegen.
+3.  Sag der KI, welche Fächer und Prüfungen du hast. Danach geht alles aus der Tabelle
+    "Was du sagen kannst", ausser "hol die neuen Notizen" und "bau das Wissensnetz".
+
+Die App fragt dich auf dem Mac nach einem einzigen Skript: `uebersicht.sh` im Ordner
+`skripte`. Es listet nur die Dateien in deinem Lernordner auf und nennt das Datum. Es
+schreibt und löscht nichts und schickt nichts ins Internet.
+
+**Du kommst an einen Windows-PC mit OneNote?** Dann kannst du dort einmal einrichten,
+wie oben beschrieben, und den ganzen Ordner `Lernen-mit-KI` auf deinen Mac kopieren, zum
+Beispiel mit einem USB-Stick. So hast du alle Notizen auf einmal. Neue Notizen brauchen
+wieder den Windows-PC. Gehört der PC nicht dir, lösche dort danach die Ordner
+`Lernen-mit-KI` und `Lernen-mit-KI-Programm` und melde dich in OneNote ab.
+
+### Warum nicht automatisch
+
+Ich habe die Wege geprüft, die es gibt. Keiner taugt für jemanden, der nur lernen will:
+
+| Weg | Warum nicht |
+|---|---|
+| OneNote für Mac von aussen steuern | soweit ich es prüfen konnte, bietet OneNote für Mac dafür, anders als unter Windows, keine Schnittstelle |
+| Aus OneNote für Mac exportieren | geht nur als PDF und nur für die offene Seite, nicht für ein ganzes Notizbuch |
+| Die Dateien von OneNote auf dem Mac direkt lesen | dort liegt nach meinem Stand nur ein Zwischenspeicher in einem Format, das Microsoft nicht beschreibt. Das kann mit jedem Update von OneNote brechen |
+| Die Notizen bei Microsoft über das Internet abholen | du müsstest dich mit deinem Microsoft-Konto bei einer App anmelden, die jemand bei Microsoft anmelden und betreuen muss. Schulen sperren das oft, bis ein Administrator es freigibt. Deine Notizen bekäme so eine weitere Stelle zu sehen. Das will ich nicht bauen |
+| Maus und Tastatur von der KI bedienen lassen | die KI bräuchte dafür weitgehende Rechte auf deinem Mac, und es bricht bei jeder Änderung der App |
 
 ## Ohne Windows oder ohne Abo
 
@@ -266,7 +313,7 @@ gelten für das ganze Repo:
     `lernen-mit-ki`: Windows unterscheidet keine Gross- und Kleinschreibung, und
     `Lernen-mit-KI` im Benutzerordner ist der Vorschlag für den Lernordner mit den
     Notizen. Auf Mac oder Linux nimmst du `~/Lernen-mit-KI-Programm`. Dort geht der
-    Abruf aus OneNote nicht, `AGENTS.md` sagt, wie es ohne weitergeht.
+    Abruf aus OneNote nicht, `anleitung/mac.md` sagt, wie es ohne weitergeht.
 3.  **Schau, was schon da ist.**
     *   Liegt im Repo-Ordner `AGENTS.md`, hol nichts und mach mit Schritt 5 weiter.
         Aktualisiert wird nur, wenn der Nutzer "aktualisiere dich" schreibt, siehe
@@ -294,6 +341,16 @@ gelten für das ganze Repo:
     Invoke-WebRequest -UseBasicParsing -Uri https://github.com/Alessandro-Giacometti-ai/lernen-mit-ki/archive/refs/heads/main.zip -OutFile "$env:TEMP\lernen-mit-ki.zip"
     Expand-Archive -LiteralPath "$env:TEMP\lernen-mit-ki.zip" -DestinationPath "$env:TEMP\lernen-mit-ki" -Force
     Move-Item -LiteralPath "$env:TEMP\lernen-mit-ki\lernen-mit-ki-main" -Destination "<Repo-Ordner>"
+    ```
+
+    Auf dem Mac prüfst du `git` mit `xcode-select -p`: Bei einem Fehler ist `git` nicht
+    da. `git --version` würde dort ein Fenster zum Installieren öffnen. Ohne `git`, auf
+    Mac oder Linux:
+
+    ```
+    curl -fL -o "${TMPDIR:-/tmp}/lernen-mit-ki.zip" https://github.com/Alessandro-Giacometti-ai/lernen-mit-ki/archive/refs/heads/main.zip
+    unzip -q "${TMPDIR:-/tmp}/lernen-mit-ki.zip" -d "${TMPDIR:-/tmp}/lernen-mit-ki"
+    mv "${TMPDIR:-/tmp}/lernen-mit-ki/lernen-mit-ki-main" ~/Lernen-mit-KI-Programm
     ```
 
     Mehr holst und installierst du nicht: keine Pakete, keine anderen Programme, keine

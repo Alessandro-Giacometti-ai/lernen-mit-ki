@@ -34,7 +34,8 @@ nicht in `C:\Users\<Name>\Lernen-mit-KI-Programm`, verschiebst du sie dorthin.
 | "mach einen Fehlerbericht" | `voraussetzungen.ps1 -Bericht`, dann sagen, wo `diagnose.txt` liegt |
 | "aktualisiere dich", "hol die neue Version" | Abschnitt "Aktualisieren" unten |
 
-Lies die passende Anleitung ganz, bevor du beginnst.
+Lies die passende Anleitung ganz, bevor du beginnst. Läufst du auf einem Mac oder unter
+Linux, lies zuerst `anleitung/mac.md`: Dort steht, was anders ist.
 
 Weisst du nicht, was der Nutzer will (zum Beispiel nur "hallo"), sag in drei Zeilen,
 was er sagen kann: "frag mich ab", "wie stehe ich?", "mach eine Probeprüfung". Ist
@@ -126,6 +127,11 @@ findest du dann im Repo-Ordner, nicht in deinem Arbeitsordner.
 | `umwandeln.ps1` | macht aus den geholten Seiten Markdown | keine |
 | `index.ps1` | schreibt `index.md` und `fundstellen.md` | `-Zeige "<Notizbuch> / <Abschnitt>"`, `-Stapel "<Notizbuch> / <Abschnitt>"` legt die Seiten eines Abschnitts in wenige grosse Dateien unter `netz/` |
 
+Auf Mac und Linux laufen diese vier Skripte nicht. Dort gibt es stattdessen
+`skripte/uebersicht.sh`, das nur liest: Es listet die Dateien in `eigenes/` und nennt
+das heutige Datum. Es zählt dort zu den Skripten, die du nach Regel 2 starten darfst.
+Aufruf und Rückgabewerte stehen in `anleitung/mac.md`.
+
 Rückgabewerte: 0 heisst gelungen. Bei jedem anderen Wert gibt das Skript einen Satz
 aus. Gib ihn dem Nutzer weiter und halte an, ausser die Tabelle oder eine Anleitung
 sagt für diesen Wert etwas anderes.
@@ -162,7 +168,8 @@ wiederholt gewöhnliche Fehler, keine Absturz-Seiten.
 Die Skripte starten OneNote nie selbst. Läuft es nicht, melden sie Wert 11, und der
 Nutzer öffnet es.
 
-**Wenn der Abruf nicht geht.** Läufst du nicht unter Windows, rufst du kein Skript auf.
+**Wenn der Abruf nicht geht.** Läufst du nicht unter Windows, rufst du keines der vier
+PowerShell-Skripte auf und folgst `anleitung/mac.md`.
 Meldet PowerShell, die Ausführung von Skripts sei auf diesem System deaktiviert oder
 das Skript sei nicht digital signiert, ist das Gerät verwaltet und sperrt Skripte. In
 beiden Fällen, bei Wert 10 und bei Wert 11, wenn OneNote für den Desktop nicht
@@ -221,7 +228,8 @@ Das heutige Datum brauchst du für die Spalte "Zuletzt". Du nimmst es aus der
 zweitletzten Zeile, die `index.ps1` ausgibt (`Heute: 2026-11-29, Sonntag`). Du rechnest
 es nicht aus und startest dafür keinen anderen Befehl. Läuft kein Skript (ohne
 Windows, ohne OneNote, gesperrtes Gerät, oder `index.ps1` meldet 20), fragst du den
-Nutzer einmal pro Gespräch: "Welches Datum ist heute?"
+Nutzer einmal pro Gespräch: "Welches Datum ist heute?" Auf Mac und Linux nimmst du es
+stattdessen aus `uebersicht.sh`, siehe `anleitung/mac.md`.
 
 ```
 # Wirtschaft: Markt und Preisbildung

@@ -67,6 +67,16 @@ Aktualisieren des Repos von GitHub, siehe oben. Deine Notizen gehen nur an das
 KI-Werkzeug, das du selbst benutzt, und nur die Teile, die es liest: eine Übersicht und
 beim Abfragen die Seiten des Themas.
 
+## Auf dem Mac
+
+Auf Mac und Linux läuft keines der vier Skripte. Dort startet die KI nur
+`skripte/uebersicht.sh`. Es listet die Dateien im Ordner `eigenes` deines Lernordners
+und die Seiten in `notizen` auf und nennt das Datum. Es schreibt und löscht nichts,
+öffnet keine Verbindung und folgt keiner Verknüpfung nach aussen. In einem Ordner, der
+kein Lernordner ist, hört es auf, bevor es etwas liest. Auf einem Mac ist es noch nicht
+getestet, nur unter Linux. Für OneNote verlangt dieses Repo auf dem Mac nie eine
+Anmeldung bei Microsoft.
+
 ## Der Startschalter
 
 Die Skripte werden so gestartet:

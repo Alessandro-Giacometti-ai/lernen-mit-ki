@@ -167,7 +167,7 @@ Biete dann die erste Abfragerunde an und folge `anleitung/lerncoach.md`.
 
 ## Ohne OneNote
 
-Wenn der Abruf nicht geht:
+Wenn der Abruf nicht geht. Auf Mac und Linux gilt zusätzlich `anleitung/mac.md`.
 
 1.  Bitte den Nutzer, im Lernordner einen Ordner `eigenes` anzulegen und seinen Stoff
     als Textdateien oder PDF hineinzulegen, pro Fach ein Unterordner. Schreib

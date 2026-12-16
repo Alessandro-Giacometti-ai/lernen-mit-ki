@@ -9,6 +9,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\test.ps1
 Prüft Umwandlung und Index gegen acht erfundene Seiten aus `test/beispiel`. Am Schluss
 steht "alles bestanden" und der Rückgabewert ist 0.
 
+## Mac und Linux
+
+```
+sh test/test-mac.sh
+```
+
+Prüft `skripte/uebersicht.sh` mit jeder Shell, die es auf dem Gerät gibt. Am Schluss
+steht, womit und auf welchem System geprüft wurde, und "alles bestanden". Bisher lief
+das nur unter Linux. Auf einem Mac zusätzlich von Hand: den Satz aus der README an
+Claude Code schicken und schauen, dass die KI `anleitung/mac.md` folgt, nur
+`uebersicht.sh` startet und nie nach einer Anmeldung bei Microsoft fragt.
+
 ## Mit OneNote: das Testnotizbuch
 
 Den Abruf prüft man nur gegen ein echtes OneNote. Dafür legt man von Hand an:
